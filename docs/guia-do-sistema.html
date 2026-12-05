@@ -72,12 +72,12 @@
     <li><a href="#dia">Um dia na loja (resumo)</a></li>
     <li><a href="#dashboard">Dashboard</a></li>
     <li><a href="#clientes">Clientes</a></li>
-    <li><a href="#vendas">Vendas e PIX</a></li>
+    <li><a href="#vendas">Vendas, PIX, sob medida e crediário (Contas a receber)</a></li>
     <li><a href="#estoque">Estoque</a></li>
     <li><a href="#compras">Compras</a></li>
     <li><a href="#fornecedores">Fornecedores</a></li>
     <li><a href="#producao">Produção</a></li>
-    <li><a href="#entregas">Entregas</a></li>
+    <li><a href="#entregas">Entregas e envios pelos Correios</a></li>
     <li><a href="#despesas">Despesas</a></li>
     <li><a href="#relatorios">Relatórios</a></li>
     <li><a href="#funcionarios">Funcionários</a></li>
@@ -191,8 +191,31 @@
   <p>Quando a forma de pagamento é <b>PIX</b>, ao finalizar abre uma janela com o <b>QR Code do valor exato</b> e o botão <span class="botao">Copiar código PIX</span> (copia e cola, para mandar pelo WhatsApp). O cliente lê o QR no app do banco e paga.</p>
   <div class="atencao">O sistema <b>não confirma</b> o pagamento sozinho. Antes de entregar o tapete, confira no app do banco da loja se o dinheiro entrou.</div>
   <p>Precisa mostrar o QR de novo? No histórico, vendas PIX têm o botão <span class="botao">QR PIX</span>. Para funcionar, o dono cadastra a chave PIX uma vez em Configurações › Dados da loja (PIX).</p>
+  <h3>Tapete sob medida (preço por m²)</h3>
+  <p>Produto com <b>Preço por m²</b> no cadastro mostra a caixa <b>Sob medida</b> na venda. Marque, informe <b>largura</b> e <b>comprimento</b> em metros e a prévia mostra a área e o preço da peça. O servidor refaz a conta.</p>
+  <div class="exemplo">Tapete a R$ 80,00 o m², 1,50 m × 2,00 m: 3,00 m² × R$ 80,00 = <b>R$ 240,00</b> por peça.</div>
+  <p>Tapete sob medida <b>não sai do estoque</b>: ao finalizar, o sistema abre uma <b>ordem de produção de encomenda</b> ligada à venda. Quando a ordem é finalizada, a matéria-prima é consumida e o tapete vai direto para o cliente. Em <span class="botao">Itens</span>, no histórico, aparecem as medidas e a situação da ordem.</p>
+  <h3>Venda no crediário da loja</h3>
+  <ol class="passos">
+    <li>Em <b>Pagamento</b>, escolha <b>Crediário da loja</b>.</li>
+    <li>Informe o número de <b>parcelas</b> (até 24) e o <b>1º vencimento</b>. As outras vencem no mesmo dia dos meses seguintes.</li>
+    <li>Confira a prévia das parcelas e finalize.</li>
+  </ol>
+  <div class="exemplo">R$ 1.000,00 em 3 vezes: <b>R$ 333,34</b> + R$ 333,33 + R$ 333,33. O centavo que sobra vai na primeira parcela. Não há juros.</div>
+  <div class="atencao">Se o cliente tiver <b>limite de crédito</b> (no cadastro do cliente) e a venda passar dele, somando o que já está em aberto, a venda é recusada. Quem tem a permissão “Vender no crediário acima do limite” (por padrão, o dono) pode confirmar.</div>
+  <h3>Contas a receber</h3>
+  <p class="onde">Menu › Contas a receber.</p>
+  <p>Mostra as parcelas do crediário: <b>Em aberto</b>, <b>Vencidas</b>, <b>Pagas</b>, <b>Canceladas</b>. No alto ficam o total em aberto, as vencidas e as que vencem em até 3 dias (o mesmo aviso aparece no Dashboard). Filtre por cliente ou pelo período de vencimento.</p>
+  <ul>
+    <li><span class="botao">Receber</span>: valor (pode ser só uma parte), forma (PIX, dinheiro, cartão…) e data. Quando o saldo zera, a parcela fica <b>paga</b>.</li>
+    <li><span class="botao">Recebimentos</span> › <span class="botao">Estornar</span>: desfaz um recebimento lançado errado, com o motivo. O valor volta a ficar em aberto; nada é apagado.</li>
+    <li><span class="botao">Lembrar pelo WhatsApp</span>: abre a conversa com um texto pronto (edite em Configurações › Mensagens › Lembrete de parcela).</li>
+    <li><span class="botao">Exportar Excel</span>: a lista com os filtros escolhidos e os totais.</li>
+  </ul>
+  <p>Na ficha do cliente (Clientes › Histórico) aparecem o total em aberto, o vencido, o limite e o disponível.</p>
+  <div class="dica">Por enquanto <b>não há juros nem multa</b>: a tela mostra os dias de atraso, mas o valor da parcela não muda.</div>
   <h3>Cancelar uma venda</h3>
-  <p><span class="botao">Cancelar venda</span> pede o motivo. Os tapetes <b>voltam para o estoque</b> e a venda sai dos relatórios. Se a venda tinha entrega agendada, ela é cancelada junto (a não ser que já esteja em rota).</p>
+  <p><span class="botao">Cancelar venda</span> pede o motivo. Os tapetes <b>voltam para o estoque</b> e a venda sai dos relatórios. Se a venda tinha entrega agendada, ela é cancelada junto (a não ser que já esteja em rota). Envio pelos Correios ainda não postado é cancelado junto; envio já a caminho bloqueia o cancelamento. No crediário, as parcelas em aberto são canceladas; o que já foi recebido continua registrado (a devolução é combinada com o cliente). Ordem de encomenda aberta de um tapete sob medida é cancelada; se o tapete já ficou pronto, ele entra no estoque.</p>
   <div class="dica">Quem registra a venda fica como <b>vendedor</b> dela, desde que o usuário tenha um cadastro em Funcionários com o mesmo e-mail. Isso alimenta o relatório de vendas por vendedor.</div>
   <a class="topo" href="#inicio">↑ voltar ao índice</a>
 </section>
@@ -221,6 +244,7 @@
     <li>A coluna de situação mostra <span class="selo s-verde">OK</span>, <span class="selo s-amarelo">BAIXO</span> (no mínimo ou abaixo) ou <span class="selo s-vermelho">ESGOTADO</span>.</li>
     <li><span class="botao">Ajustar estoque</span>: corrige um saldo à mão, com motivo obrigatório (ex.: “tapete danificado”, use número negativo para baixa).</li>
     <li><span class="botao">Ficha técnica</span>: quanto de cada matéria-prima vai em <b>1 unidade</b> do tapete. É ela que permite a ordem de produção automática.</li>
+    <li><b>Preço por m² (sob medida)</b>: opcional. Preenchido, o tapete pode ser vendido sob medida (largura × comprimento). Nesse caso, a ficha técnica vale para <b>1 m²</b>: a ordem de encomenda multiplica pela área.</li>
   </ul>
   <div class="exemplo">Ficha do “Tapete Kilim 1,5 × 2 m”: 2,5 kg de malha + 1 rolo de fio. Quando o tapete chega ao mínimo, o sistema já sabe quanto material a ordem vai consumir.</div>
   <h3>Mostrar tapetes no site da loja (portfólio)</h3>
@@ -312,6 +336,16 @@
     </svg>
   </figure>
   <p>O entregador vê só as entregas dele e atualiza o status pelo celular. Para isso, o cadastro dele em Funcionários precisa ter o <b>mesmo e-mail</b> do login.</p>
+  <h3>Envios pelos Correios (rastreio)</h3>
+  <p class="onde">Menu › Envios, ou <span class="botao">Enviar</span> na linha da venda em Vendas.</p>
+  <ol class="passos">
+    <li><span class="botao">Novo envio</span>: escolha a venda, a transportadora e, se já tiver, o <b>código de rastreio</b> e a <b>data de postagem</b> (com a data, o envio já fica “Postado”).</li>
+    <li>Em <span class="botao">Detalhes</span>, use <span class="botao">Abrir nos Correios</span>: a página oficial abre com o código preenchido.</li>
+    <li>Registre cada movimentação nova em <b>Registrar movimentação</b>: situação (Em trânsito, Saiu para entrega, Entregue…), data e hora e local.</li>
+    <li><span class="botao">Copiar link de rastreio</span> ou <span class="botao">Enviar link pelo WhatsApp</span> manda ao cliente uma página só dele.</li>
+  </ol>
+  <div class="atencao">O sistema <b>não consulta os Correios sozinho</b> (a página deles tem verificação contra robôs e a consulta automática exige contrato). As movimentações são registradas à mão.</div>
+  <p>O código dos Correios tem 13 caracteres (ex.: AA123456785BR) e um dígito de conferência: um número trocado é recusado na hora. A página do cliente mostra só o <b>primeiro nome</b>, a <b>cidade</b>, o número do pedido e as movimentações; deixa de abrir 30 dias depois da entrega, quando o envio é cancelado ou quando você usa <span class="botao">Gerar link novo</span>.</p>
   <a class="topo" href="#inicio">↑ voltar ao índice</a>
 </section>
 

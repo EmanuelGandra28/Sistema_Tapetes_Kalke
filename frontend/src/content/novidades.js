@@ -3,8 +3,13 @@
 // Um item com `pagina` ou `acao` só aparece para quem tem essa permissão (ninguém vê novidade de uma tela que não pode abrir).
 export const NOVIDADES = [
   {
-    id: '2026.12.05', data: '2026-12-05', titulo: 'Gerar compra pela sugestão, ajuda que aponta, teste de mensagens e site',
+    id: '2026.12.05', data: '2026-12-05', titulo: 'Sob medida, crediário, rastreio de envios, gerar compra e mais',
     itens: [
+      { titulo: 'Tapete sob medida com preço por m²', texto: 'Cadastre o "Preço por m²" no produto. Na venda, marque "Sob medida", informe largura e comprimento e o sistema calcula o preço. O tapete não sai do estoque: vira uma ordem de produção de encomenda ligada à venda.', acao: 'vendas_criar', rota: '/vendas' },
+      { titulo: 'Venda no crediário da loja', texto: 'Escolha "Crediário da loja" no pagamento, o número de parcelas e o 1º vencimento. As parcelas são mensais, sem juros, e o centavo que sobra vai na primeira.', acao: 'vendas_criar', rota: '/vendas' },
+      { titulo: 'Contas a receber', texto: 'Nova tela com as parcelas em aberto, vencidas e pagas. Registre o recebimento (inteiro ou parcial), estorne com motivo, exporte para o Excel e lembre o cliente pelo WhatsApp. O Dashboard avisa das vencidas e das que vencem em 3 dias.', pagina: 'contas_receber', rota: '/contas-receber' },
+      { titulo: 'Limite de crédito do cliente', texto: 'No cadastro do cliente, o campo "Limite do crediário" impede vender acima do limite (só quem tem permissão pode confirmar). O histórico do cliente mostra quanto ele tem em aberto.', acao: 'clientes_editar', rota: '/clientes' },
+      { titulo: 'Envios pelos Correios com rastreio', texto: 'Na tela Envios (ou em "Enviar", na venda), cadastre o código de rastreio e a postagem, registre as movimentações e mande ao cliente o link da página de rastreio dele. "Abrir nos Correios" mostra a página oficial com o código preenchido.', pagina: 'envios', rota: '/envios' },
       { titulo: 'Gerar compra pela Sugestão de compra', texto: 'Em Estoque → Sugestão de compra, marque os itens, ajuste a quantidade e o custo se precisar e clique em "Gerar compra". O sistema cria uma compra para cada fornecedor e já dá entrada no estoque de produção. Produto sem fornecedor pede a escolha de um.', acao: 'compras_criar', rota: '/produtos' },
       { titulo: 'Compras com número', texto: 'Cada compra agora tem um número (nº 1, nº 2...), mostrado na lista de Compras e depois de gerar uma compra pela sugestão.', pagina: 'compras', rota: '/compras' },
       { titulo: 'Ajuda que aponta para a tela', texto: 'No passeio da primeira visita, cada passo destaca o botão ou campo de verdade e mostra um balão ao lado dele, com Próximo, Voltar e Pular. A tecla Esc fecha.' },
