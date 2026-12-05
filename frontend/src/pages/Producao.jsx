@@ -74,7 +74,7 @@ export default function Producao() {
   const error = finish.error ?? cancel.error;
   const rows = q.data?.data?.content ?? [];
   return <>
-    <section className="page-heading"><div><h1>Ordens de produção</h1><p>Consumo de matéria-prima e entrada do produto acabado.</p></div>{canAction('producao_criar') && <button onClick={() => setOpen(true)}>Nova ordem</button>}</section>
+    <section className="page-heading"><div><h1>Ordens de produção</h1><p>Consumo de matéria-prima e entrada do produto acabado.</p></div>{canAction('producao_criar') && <button data-ajuda="producao-nova" onClick={() => setOpen(true)}>Nova ordem</button>}</section>
     {error && <p className="error">{error.message}</p>}
     <section className="panel">{q.isPending ? <Loading /> : q.isError ? <Failure error={q.error} /> : rows.length ? <div className="table-wrap"><table><thead><tr><th>Nº</th><th>Produto</th><th>Quantidade</th><th>Data</th><th>Origem</th><th>Status</th><th></th></tr></thead><tbody>
       {rows.map((o) => <tr key={o.id}><td>#{o.numeroOrdem}</td><td><div className="celula-produto"><FotoProduto imagemId={fotosPrincipais[o.produtoId]} nome={o.produto} tamanho={56} /><span>{o.produto}</span></div></td><td>{o.quantidade}</td><td>{date(o.data)}</td><td>{o.origem === 'AUTOMATICA' ? <span className="badge auto" title={o.observacoes ?? ''}>Automática</span> : 'Manual'}</td><td><span className={`badge ${o.status === 'CANCELADA' ? 'inativo' : o.status === 'ABERTA' ? 'atencao' : ''}`}>{o.status}</span></td>

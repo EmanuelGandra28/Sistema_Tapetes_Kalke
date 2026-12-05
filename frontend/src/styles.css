@@ -318,3 +318,16 @@ tr.linha-marcada td { background:var(--primary-soft); }
 .gerar-compra .hint { margin:0; align-self:center; }
 .sucesso-compra { border-left:4px solid var(--primary); }
 .sucesso-compra p { margin:.35rem 0 0; }
+
+/* ---- Ajuda: passeio com balão apontando para o elemento real ---- */
+.ajuda-tour-fundo { position:fixed; inset:0; z-index:60; background:transparent; }
+.ajuda-destaque { position:fixed; z-index:61; border-radius:10px; box-shadow:0 0 0 3px var(--accent), 0 0 0 9999px var(--overlay); pointer-events:none; transition:top .2s, left .2s, width .2s, height .2s; }
+.ajuda-balao { position:fixed; z-index:62; width:min(340px, calc(100vw - 24px)); padding:.9rem 1rem; border-radius:12px; background:var(--surface); color:var(--text); box-shadow:var(--shadow-lg); border:2px solid var(--primary); }
+.ajuda-balao::before { content:''; position:absolute; left:calc(var(--seta, 50%) - 9px); width:0; height:0; border:9px solid transparent; }
+.ajuda-balao.abaixo::before { top:-20px; border-bottom-color:var(--primary); }
+.ajuda-balao.acima::before { bottom:-20px; border-top-color:var(--primary); }
+.ajuda-balao header { display:flex; justify-content:space-between; gap:.5rem; align-items:flex-start; }
+.ajuda-balao .hint { margin:.3rem 0 0; }
+.ajuda-balao-texto { margin:.5rem 0 .8rem; line-height:1.5; }
+.ajuda-balao-rodape { margin:.5rem 0 0; text-align:right; font-size:.85rem; }
+@media (prefers-reduced-motion: reduce) { .ajuda-destaque { transition:none; } }

@@ -57,7 +57,7 @@ export default function Vendas() {
           <label>Desconto (R$)<input type="number" min="0" step="0.01" value={desconto} onChange={(e) => setDesconto(e.target.value)} /></label>
           <span>Subtotal: {money(subtotal)}</span>
           <strong>Total: {money(total)}</strong>
-          <button disabled={!cliente || items.length === 0 || checkout.isPending} onClick={() => checkout.mutate()}>{checkout.isPending ? 'Finalizando…' : 'Finalizar venda'}</button>
+          <button data-ajuda="vendas-finalizar" disabled={!cliente || items.length === 0 || checkout.isPending} onClick={() => checkout.mutate()}>{checkout.isPending ? 'Finalizando…' : 'Finalizar venda'}</button>
         </div>
         {checkout.isError && <p className="error">{checkout.error.message}</p>}
       </>}

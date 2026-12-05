@@ -72,7 +72,7 @@ export default function Dashboard() {
     {/* Cartões curtos à esquerda; a lista de estoque (que pode ser longa) fica numa coluna própria à direita. */}
     <div className={d.estoqueBaixo ? 'dash-split' : undefined}>
       <div className="dash-grid">
-        {d.entregasHoje && <section className="panel"><h2>Entregas de hoje</h2>
+        {d.entregasHoje && <section className="panel" data-ajuda="dashboard-entregas"><h2>Entregas de hoje</h2>
           {d.entregasHoje.length === 0 ? <Empty children="Nenhuma entrega pendente para hoje." /> :
             <ul className="alerts">{d.entregasHoje.map((e) => <li key={e.id}>
               <span><strong>{e.horario ? e.horario.slice(0, 5) : '--:--'}</strong> · #{e.numeroVenda} {e.cliente}{e.bairro ? ` (${e.bairro})` : ''}</span>
@@ -98,7 +98,7 @@ export default function Dashboard() {
         </section>}
       </div>
 
-      {d.estoqueBaixo && <section className="panel"><h2>Estoque que exige atenção</h2>
+      {d.estoqueBaixo && <section className="panel" data-ajuda="dashboard-estoque"><h2>Estoque que exige atenção</h2>
         {semFicha.length > 0 && <p className="notice">{semFicha.length} produto(s) com estoque baixo sem ficha técnica: a ordem automática não é criada para eles. Cadastre a ficha em Estoque.</p>}
         {baixos.length === 0 ? <Empty children="Nenhum alerta de estoque no momento." /> :
           <ul className="alerts estoque">{baixos.slice(0, 8).map((p) => <li key={p.id}>

@@ -143,10 +143,10 @@ export default function Relatorios() {
   return <>
     <header className="print-header"><Logo variante="login" tamanho={48} /><div><h1>{atual.rotulo}</h1><p>Período: {date(inicio)} a {date(fim)} · emitido em {date(hojeData)}</p></div></header>
     <section className="page-heading no-print"><div><h1>Relatórios</h1><p>Escolha o período e veja como a loja está indo. Receitas e despesas usam datas de negócio no fuso America/Sao_Paulo.</p></div>
-      <button type="button" className="secondary" disabled={!periodoValido || q.isPending} onClick={() => window.print()}>Imprimir / salvar em PDF</button></section>
-    <div className="no-print"><Abas abas={ABAS} ativa={aba} onChange={setAba} /></div>
+      <button type="button" data-ajuda="relatorios-imprimir" className="secondary" disabled={!periodoValido || q.isPending} onClick={() => window.print()}>Imprimir / salvar em PDF</button></section>
+    <div className="no-print"><Abas abas={ABAS} ativa={aba} onChange={setAba} ajuda="relatorios-abas" /></div>
     <section className="panel filters no-print">
-      <div className="atalhos" role="group" aria-label="Períodos prontos">{atalhos.map((a) => <button type="button" key={a.id} className={`chip ${a.inicio === inicio && a.fim === fim ? 'ativo' : ''}`} onClick={() => { setInicio(a.inicio); setFim(a.fim); }}>{a.rotulo}</button>)}</div>
+      <div className="atalhos" role="group" aria-label="Períodos prontos" data-ajuda="relatorios-periodo">{atalhos.map((a) => <button type="button" key={a.id} className={`chip ${a.inicio === inicio && a.fim === fim ? 'ativo' : ''}`} onClick={() => { setInicio(a.inicio); setFim(a.fim); }}>{a.rotulo}</button>)}</div>
       <label>Início<input type="date" value={inicio} onChange={(e) => setInicio(e.target.value)} /></label>
       <label>Fim<input type="date" value={fim} onChange={(e) => setFim(e.target.value)} /></label>
       {exportar && <button type="button" className="secondary" disabled={!periodoValido} onClick={() => exportar(`${atual.exportar}/exportar`, { inicio, fim }, `relatorio-${aba === 'resumo' ? 'financeiro' : aba}`)}>Exportar Excel</button>}

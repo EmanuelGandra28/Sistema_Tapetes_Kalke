@@ -56,7 +56,7 @@ export default function Despesas() {
   const rows = q.data?.data?.content ?? [];
   const acoes = canAction('despesas_editar') || canAction('despesas_excluir');
   return <>
-    <section className="page-heading"><div><h1>Despesas</h1><p>Salários, fretes, manutenção e outros gastos. Entram em "Salários" e "Outras despesas" nos relatórios.</p></div>{canAction('despesas_criar') && <button onClick={() => setEditing({})}>Nova despesa</button>}</section>
+    <section className="page-heading"><div><h1>Despesas</h1><p>Salários, fretes, manutenção e outros gastos. Entram em "Salários" e "Outras despesas" nos relatórios.</p></div>{canAction('despesas_criar') && <button data-ajuda="despesas-nova" onClick={() => setEditing({})}>Nova despesa</button>}</section>
     {remove.isError && <p className="error">{remove.error.message}</p>}
     <section className="panel">{q.isPending ? <Loading /> : q.isError ? <Failure error={q.error} /> : rows.length ? <div className="table-wrap"><table><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Valor</th>{acoes && <th>Ações</th>}</tr></thead><tbody>
       {rows.map((d) => <tr key={d.id}><td>{date(d.dataDespesa)}</td><td>{nomeTipo(d.tipo)}</td><td>{d.descricao}{d.observacoes && <small>{d.observacoes}</small>}</td><td>{money(d.valor)}</td>

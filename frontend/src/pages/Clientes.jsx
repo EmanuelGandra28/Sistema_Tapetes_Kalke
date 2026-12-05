@@ -80,8 +80,8 @@ export default function Clientes() {
         <section className="page-heading">
             <div><h1>Clientes</h1><p>Cadastros e acompanhamento de relacionamento.</p></div>
             <div className="row-actions"><button type="button" className="secondary" onClick={() => exportar('/clientes/exportar', {}, 'clientes')}>Exportar Excel</button>
-            {canAction('clientes_criar') && <button onClick={() => open(null)}>Novo cliente</button>}</div></section>
-        <input className="search" placeholder="Buscar por nome, telefone ou cidade" value={search}
+            {canAction('clientes_criar') && <button data-ajuda="clientes-novo" onClick={() => open(null)}>Novo cliente</button>}</div></section>
+        <input data-ajuda="clientes-busca" className="search" placeholder="Buscar por nome, telefone ou cidade" value={search}
                onChange={(e) => { setSearch(e.target.value); setPagina(0); }}/>
         {remove.isError && <p className="error">{remove.error.message}</p>}
         {q.isPending ? <Loading/> : q.isError ? <Failure error={q.error}/> :

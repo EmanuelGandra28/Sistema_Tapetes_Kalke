@@ -65,15 +65,15 @@ export default function Produtos() {
   const rows = q.data?.data?.content ?? [];
   const abas = [{ id: 'produtos', rotulo: 'Produtos' }, { id: 'movimentacoes', rotulo: 'Movimentações' }, ...(canAction('estoque_ajustar') ? [{ id: 'inventario', rotulo: 'Inventário' }] : []), { id: 'sugestao', rotulo: 'Sugestão de compra' }];
   return <>
-    <section className="page-heading"><div><h1>Estoque</h1><p>Produtos, dois saldos e alertas.</p></div>{aba === 'produtos' && <div className="row-actions"><button type="button" className="secondary" onClick={() => exportar('/estoque/exportar', {}, 'estoque')}>Exportar Excel</button>{canAction('portfolio_publicar') && <button type="button" className="secondary" disabled={atualizarSite.isPending} onClick={() => { if (window.confirm('Atualizar o site agora? As mudanças aparecem em 2 a 5 minutos.')) atualizarSite.mutate(); }}>{atualizarSite.isPending ? 'Pedindo…' : 'Atualizar site'}</button>}{canAction('produtos_criar') && <button onClick={() => open(null)}>Novo produto</button>}</div>}</section>
+    <section className="page-heading"><div><h1>Estoque</h1><p>Produtos, dois saldos e alertas.</p></div>{aba === 'produtos' && <div className="row-actions"><button type="button" className="secondary" onClick={() => exportar('/estoque/exportar', {}, 'estoque')}>Exportar Excel</button>{canAction('portfolio_publicar') && <button type="button" data-ajuda="atualizar-site" className="secondary" disabled={atualizarSite.isPending} onClick={() => { if (window.confirm('Atualizar o site agora? As mudanças aparecem em 2 a 5 minutos.')) atualizarSite.mutate(); }}>{atualizarSite.isPending ? 'Pedindo…' : 'Atualizar site'}</button>}{canAction('produtos_criar') && <button data-ajuda="produtos-novo" onClick={() => open(null)}>Novo produto</button>}</div>}</section>
     {atualizarSite.isSuccess && <p className="hint" role="status">Pedido enviado! O site é atualizado em 2 a 5 minutos.</p>}
     {atualizarSite.isError && <p className="error" role="alert">{atualizarSite.error.message}</p>}
-    <Abas abas={abas} ativa={aba} onChange={setAba} />
+    <Abas abas={abas} ativa={aba} onChange={setAba} ajuda="estoque-abas" />
     {aba === 'movimentacoes' && <Movimentacoes exportar={exportar} />}
     {aba === 'inventario' && <Inventario />}
     {aba === 'sugestao' && <SugestaoCompra exportar={exportar} />}
     {aba === 'produtos' && <>
-    <input className="search" placeholder="Buscar por nome ou código de barras" value={search} onChange={(e) => { setSearch(e.target.value); setPagina(0); }} />
+    <input data-ajuda="produtos-busca" className="search" placeholder="Buscar por nome ou código de barras" value={search} onChange={(e) => { setSearch(e.target.value); setPagina(0); }} />
     {remove.isError && <p className="error">{remove.error.message}</p>}
     <section className="panel">{q.isPending ? <Loading /> : q.isError ? <Failure error={q.error} /> : rows.length ? <div className="table-wrap"><table><thead><tr><th>Produto</th><th>Comercial</th><th>Produção</th><th>Custo</th><th>Venda</th><th>Status</th><th></th></tr></thead><tbody>
       {rows.map((p) => <tr key={p.id}><td><div className="celula-produto"><FotoProduto imagemId={fotosPrincipais[p.id]} nome={p.nome} /><div>{p.nome}<small>{p.unidadeMedida}{p.ativo ? '' : ' · inativo'}</small></div></div></td><td>{p.estoqueComercial}</td><td>{p.estoqueProducao}</td><td>{money(p.precoCusto)}</td><td>{money(p.precoVenda)}</td>

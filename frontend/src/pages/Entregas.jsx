@@ -45,7 +45,7 @@ export default function Entregas() {
   const status = useMutation({ mutationFn: ({ id, novo }) => api.patch(`/entregas/${id}/status`, { status: novo }), onSuccess: refresh });
   const rows = q.data?.data ?? [];
   return <>
-    <section className="page-heading"><div><h1>Entregas</h1><p>Agendamento e acompanhamento das entregas de vendas.</p></div>{canAction('entregas_criar') && <button onClick={() => setOpen(true)}>Nova entrega</button>}</section>
+    <section className="page-heading"><div><h1>Entregas</h1><p>Agendamento e acompanhamento das entregas de vendas.</p></div>{canAction('entregas_criar') && <button data-ajuda="entregas-nova" onClick={() => setOpen(true)}>Nova entrega</button>}</section>
     {status.isError && <p className="error">{status.error.message}</p>}
     <section className="panel">{q.isPending ? <Loading /> : q.isError ? <Failure error={q.error} /> : rows.length ? <div className="table-wrap"><table><thead><tr><th>Venda</th><th>Cliente</th><th>Agendada</th><th>Entregador</th><th>Status</th><th></th></tr></thead><tbody>
       {rows.map((e) => <tr key={e.id}><td>#{e.numeroVenda}</td><td>{e.cliente}</td><td>{date(e.dataAgendada)}{e.horario ? ` ${e.horario.slice(0, 5)}` : ''}</td><td>{e.entregador ?? '—'}</td><td><span className={`badge ${BADGE[e.status] ?? ''}`}>{LABEL[e.status] ?? e.status}</span></td>

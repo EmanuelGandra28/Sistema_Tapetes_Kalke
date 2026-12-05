@@ -1,4 +1,5 @@
-// Ajuda de cada tela. Um passo com `acao` só aparece para quem tem aquela permissão (o vendedor não vê "Cancelar venda" se não pode cancelar).
+// Ajuda de cada tela. Um passo com `alvo` é apontado por um balão no passeio da primeira visita: o elemento da tela precisa ter data-ajuda="<alvo>" (sem ele, o passo aparece no painel lateral).
+// Um passo com `acao` só aparece para quem tem aquela permissão (o vendedor não vê "Cancelar venda" se não pode cancelar).
 // `rota` liga a ajuda ao endereço da tela; `pagina` é a permissão de página exigida.
 export const AJUDA = {
   dashboard: {
@@ -6,8 +7,8 @@ export const AJUDA = {
     resumo: 'A visão do dia: quanto a loja vendeu, o que precisa de atenção no estoque e na produção, e as entregas de hoje. Cada pessoa vê só os blocos do seu cargo.',
     passos: [
       { texto: 'Olhe primeiro os cartões do topo: vendas de hoje, vendas do mês (com a comparação com o mês passado), valor médio por venda e lucro bruto.' },
-      { texto: 'Em "Estoque que exige atenção", veja os tapetes baixos ou esgotados. Um aviso de "sem ficha técnica" significa que a produção automática não consegue abrir ordem para aquele tapete.' },
-      { texto: 'Em "Entregas de hoje", confira horário, cliente e bairro de cada entrega pendente.' },
+      { alvo: 'dashboard-estoque', texto: 'Em "Estoque que exige atenção", veja os tapetes baixos ou esgotados. Um aviso de "sem ficha técnica" significa que a produção automática não consegue abrir ordem para aquele tapete.' },
+      { alvo: 'dashboard-entregas', texto: 'Em "Entregas de hoje", confira horário, cliente e bairro de cada entrega pendente.' },
       { texto: 'Em "Clientes", veja quantos estão há mais de 2 meses sem comprar: são os candidatos a uma mensagem de volta.' }
     ],
     exemplos: ['Terça de manhã: o dashboard mostra 3 tapetes "Baixo". Você abre Ordens de produção e confere se já existe uma ordem automática para eles.'],
@@ -20,8 +21,8 @@ export const AJUDA = {
     rota: '/clientes', pagina: 'clientes', titulo: 'Clientes',
     resumo: 'Cadastro de clientes e acompanhamento de quem está sumido. O sistema calcula a situação de cada um pela data da última compra.',
     passos: [
-      { texto: 'Use a busca para achar por nome, telefone ou cidade. Ela espera você parar de digitar para consultar.' },
-      { texto: 'Clique em "Novo cliente" e preencha ao menos nome e telefone (com DDD).', acao: 'clientes_criar' },
+      { alvo: 'clientes-busca', texto: 'Use a busca para achar por nome, telefone ou cidade. Ela espera você parar de digitar para consultar.' },
+      { alvo: 'clientes-novo', texto: 'Clique em "Novo cliente" e preencha ao menos nome e telefone (com DDD).', acao: 'clientes_criar' },
       { texto: 'Veja a etiqueta de cada cliente: Novo (nunca comprou), Ativo, Atenção (1 mês sem comprar) ou Atenção (Inativo) (2 meses ou mais).' },
       { texto: 'Nos clientes com 2 meses ou mais sem comprar, "Chamar no WhatsApp" abre a conversa com a mensagem pronta. O texto é editado em Configurações → Mensagens.' },
       { texto: '"Histórico" mostra todas as compras do cliente.' },
@@ -55,14 +56,14 @@ export const AJUDA = {
     rota: '/produtos', pagina: 'produtos', titulo: 'Estoque e produtos',
     resumo: 'Os tapetes e as matérias-primas. Cada produto tem dois saldos separados: o Comercial (pronto para vender) e o de Produção (matéria-prima para fabricar).',
     passos: [
-      { texto: 'Em "Produtos", busque pelo nome ou código de barras. A coluna Status mostra OK, Baixo ou Esgotado.' },
-      { texto: 'Cadastre com "Novo produto": nome, tipo, preço de custo e de venda, e o estoque mínimo. O mínimo é a quantidade que dispara o alerta.', acao: 'produtos_criar' },
+      { alvo: 'produtos-busca', texto: 'Em "Produtos", busque pelo nome ou código de barras. A coluna Status mostra OK, Baixo ou Esgotado.' },
+      { alvo: 'produtos-novo', texto: 'Cadastre com "Novo produto": nome, tipo, preço de custo e de venda, e o estoque mínimo. O mínimo é a quantidade que dispara o alerta.', acao: 'produtos_criar' },
       { texto: '"Fotos" permite anexar até 8 imagens por produto; a primeira vira a principal e aparece nas listas e nas ordens de produção.', acao: 'produtos_imagens' },
       { texto: 'Para um tapete aparecer no site da loja, edite o produto e, em "Site (portfólio)", escolha "Sim, à venda" (com preço) ou "Só como foto na galeria". Escolha também a linha e coloque fotos no botão "Fotos".', acao: 'produtos_editar' },
-      { texto: 'O site se atualiza sozinho a cada 6 horas. Para ver a mudança antes, use "Atualizar site" no topo da tela; ela aparece em 2 a 5 minutos.', acao: 'portfolio_publicar' },
+      { alvo: 'atualizar-site', texto: 'O site se atualiza sozinho a cada 6 horas. Para ver a mudança antes, use "Atualizar site" no topo da tela; ela aparece em 2 a 5 minutos.', acao: 'portfolio_publicar' },
       { texto: '"Ficha técnica" é a receita: quanto de cada matéria-prima vai em uma unidade do tapete. Sem ela, a produção automática não abre ordem.', acao: 'produtos_editar' },
       { texto: '"Ajustar estoque" corrige o saldo (positivo ou negativo) e exige um motivo, que fica registrado.', acao: 'estoque_ajustar' },
-      { texto: 'Na aba "Movimentações" veja toda entrada e saída, com saldo antes e depois e quem fez. "Inventário" compara a contagem física com o sistema; "Sugestão de compra" lista o que falta de matéria-prima.' }
+      { alvo: 'estoque-abas', texto: 'Na aba "Movimentações" veja toda entrada e saída, com saldo antes e depois e quem fez. "Inventário" compara a contagem física com o sistema; "Sugestão de compra" lista o que falta de matéria-prima.' }
     ],
     exemplos: ['Você contou 12 tapetes na prateleira e o sistema diz 14. Em "Ajustar estoque" lance -2 com o motivo "contagem física".'],
     duvidas: [
@@ -76,7 +77,7 @@ export const AJUDA = {
     passos: [
       { texto: 'Escolha o cliente e o produto, informe a quantidade e clique em "Adicionar item". Repita para cada tapete.', acao: 'vendas_criar' },
       { texto: 'Escolha a forma de pagamento, dê desconto se for o caso e confira o total.', acao: 'vendas_criar' },
-      { texto: 'Clique em "Finalizar venda". Pagando por PIX, o QR Code aparece na hora.', acao: 'vendas_criar' },
+      { alvo: 'vendas-finalizar', texto: 'Clique em "Finalizar venda". Pagando por PIX, o QR Code aparece na hora.', acao: 'vendas_criar' },
       { texto: 'No histórico, filtre por período e use "Exportar Excel". O histórico é dividido em páginas.' },
       { texto: '"Cancelar venda" devolve o estoque e pede o motivo. Se a entrega já saiu para a rota, o cancelamento é bloqueado.', acao: 'vendas_cancelar' }
     ],
@@ -91,7 +92,7 @@ export const AJUDA = {
     resumo: 'Entrada de mercadoria e matéria-prima. Ao registrar, o estoque aumenta.',
     passos: [
       { texto: 'A lista mostra cada compra com data, fornecedor, total e situação (Finalizada ou Cancelada). Ela é dividida em páginas.' },
-      { texto: 'Clique em "Nova compra", escolha o fornecedor (ou digite um nome) e a data.', acao: 'compras_criar' },
+      { alvo: 'compras-nova', texto: 'Clique em "Nova compra", escolha o fornecedor (ou digite um nome) e a data.', acao: 'compras_criar' },
       { texto: 'Adicione os itens, o destino do estoque (Comercial ou Produção), a quantidade e o preço unitário.', acao: 'compras_criar' },
       { texto: 'Para desfazer, use "Cancelar compra" com o motivo. Se o estoque já foi usado, o cancelamento é bloqueado.', acao: 'compras_cancelar' }
     ],
@@ -121,7 +122,7 @@ export const AJUDA = {
     rota: '/ordens-producao', pagina: 'producao', titulo: 'Ordens de produção',
     resumo: 'Controle do que está sendo fabricado. Ao finalizar uma ordem, a matéria-prima sai do estoque de produção e o tapete pronto entra no estoque comercial.',
     passos: [
-      { texto: 'Clique em "Nova ordem", escolha o tapete e a quantidade. As matérias-primas vêm da ficha técnica.', acao: 'producao_criar' },
+      { alvo: 'producao-nova', texto: 'Clique em "Nova ordem", escolha o tapete e a quantidade. As matérias-primas vêm da ficha técnica.', acao: 'producao_criar' },
       { texto: 'Cada ordem mostra a foto do tapete para a equipe saber qual modelo produzir.' },
       { texto: 'Ordens com a etiqueta "Automática" foram abertas pelo sistema quando o estoque chegou ao mínimo.' },
       { texto: 'Quando o tapete ficar pronto, clique em "Finalizar".', acao: 'producao_finalizar' },
@@ -134,7 +135,7 @@ export const AJUDA = {
     rota: '/entregas', pagina: 'entregas', titulo: 'Entregas',
     resumo: 'Agendamento e acompanhamento das entregas. Cada venda finalizada pode ter uma entrega.',
     passos: [
-      { texto: 'Clique em "Agendar entrega", escolha a venda, a data, o horário, o entregador e o frete.', acao: 'entregas_criar' },
+      { alvo: 'entregas-nova', texto: 'Clique em "Nova entrega", escolha a venda, a data, o horário, o entregador e o frete, e confirme em "Agendar entrega".', acao: 'entregas_criar' },
       { texto: 'Se deixar o endereço em branco, vale o do cliente.' },
       { texto: 'Atualize o andamento: Agendada → Em rota → Entregue, ou "Não entregue" para reagendar.', acao: 'entregas_atualizar_status' },
       { texto: 'O entregador vê apenas as entregas dele.' }
@@ -146,7 +147,7 @@ export const AJUDA = {
     resumo: 'Salários, fretes, manutenção e outros gastos. Entram nas linhas de despesa dos relatórios.',
     passos: [
       { texto: 'A lista mostra as despesas lançadas, da mais recente para a mais antiga, com tipo, descrição e valor.' },
-      { texto: 'Clique em "Nova despesa", escolha o tipo, a data e o valor.', acao: 'despesas_criar' },
+      { alvo: 'despesas-nova', texto: 'Clique em "Nova despesa", escolha o tipo, a data e o valor.', acao: 'despesas_criar' },
       { texto: 'Errou? "Editar despesa" corrige os dados.', acao: 'despesas_editar' },
       { texto: '"Excluir despesa" pede o motivo: ela some das listas e dos relatórios, mas fica registrada com quem excluiu.', acao: 'despesas_excluir' }
     ],
@@ -157,11 +158,11 @@ export const AJUDA = {
     rota: '/relatorios', pagina: 'relatorios', titulo: 'Relatórios',
     resumo: 'Como a loja está indo, em gráficos e em frases simples, para o período que você escolher.',
     passos: [
-      { texto: 'Escolha o período pelos atalhos (Hoje, 7 dias, Este mês...) ou pelas datas.' },
-      { texto: 'A aba "Resumo" compara o período com o anterior: setas verdes melhoram, vermelhas pioram.' },
+      { alvo: 'relatorios-periodo', texto: 'Escolha o período pelos atalhos (Hoje, 7 dias, Este mês...) ou pelas datas.' },
+      { alvo: 'relatorios-abas', texto: 'A aba "Resumo" compara o período com o anterior: setas verdes melhoram, vermelhas pioram.' },
       { texto: '"Produtos que mais dão dinheiro" separa os Campeões, os Intermediários e a Cauda.' },
       { texto: '"Quanto sobra em cada tapete" mostra o lucro de cada produto; Boa = 30% ou mais, Atenção = 15 a 30%, Baixa = abaixo, Prejuízo = negativa.' },
-      { texto: '"Exportar Excel" baixa a planilha; "Imprimir / salvar em PDF" abre a impressão com o cabeçalho da loja (escolha "Salvar como PDF").' }
+      { alvo: 'relatorios-imprimir', texto: '"Exportar Excel" baixa a planilha; "Imprimir / salvar em PDF" abre a impressão com o cabeçalho da loja (escolha "Salvar como PDF").' }
     ],
     exemplos: [], duvidas: [{ p: 'O que é o período anterior?', r: 'O mesmo número de dias logo antes do período escolhido. Se você olha 10 dias, compara com os 10 anteriores.' }]
   },
@@ -169,9 +170,9 @@ export const AJUDA = {
     rota: '/configuracoes', pagina: 'configuracoes', titulo: 'Configurações',
     resumo: 'Sua senha, o tema visual e, para quem tem permissão, usuários, permissões, dados da loja e mensagens automáticas.',
     passos: [
-      { texto: 'Em "Minha senha" você troca a sua senha. Os outros aparelhos conectados saem da conta.' },
-      { texto: 'Escolha o tema que for mais confortável; ele fica salvo na sua conta.' },
-      { texto: 'Na aba "Mensagens", edite os textos enviados aos clientes. Use os botões de campos e confira a prévia antes de salvar.', acao: 'mensagens_gerenciar' },
+      { alvo: 'minha-senha', texto: 'Em "Minha senha" você troca a sua senha. Os outros aparelhos conectados saem da conta.' },
+      { alvo: 'tema', texto: 'Escolha o tema que for mais confortável; ele fica salvo na sua conta.' },
+      { alvo: 'config-abas', texto: 'Na aba "Mensagens", edite os textos enviados aos clientes. Use os botões de campos e confira a prévia antes de salvar.', acao: 'mensagens_gerenciar' },
       { texto: 'Em "Alerta de produção por WhatsApp", informe o número da dona e ligue o aviso: quando o sistema abrir uma ordem automática, ela recebe a lista dos tapetes e as fotos.', acao: 'configuracoes_editar' },
       { texto: 'Em "Permissões", o Dono define o que cada cargo pode ver e fazer.', acao: 'configuracoes_editar' }
     ],

@@ -82,7 +82,7 @@ function MinhaSenha() {
         mutationFn: () => api.put('/auth/senha', form),
         onSuccess: () => { window.alert('Senha alterada. Entre novamente com a nova senha.'); endSession(); }
     });
-    return <section className="panel"><h2>Minha senha</h2>
+    return <section className="panel" data-ajuda="minha-senha"><h2>Minha senha</h2>
         <form className="form-row" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
             <label>Senha atual<input required type="password" autoComplete="current-password" value={form.senhaAtual}
                                      onChange={(e) => setForm({...form, senhaAtual: e.target.value})}/></label>
@@ -148,7 +148,7 @@ function EscolhaTema() {
         setErro('');
         try { await alterarTema(tema); } catch (e) { setErro(e.message ?? 'Não foi possível salvar o tema.'); }
     };
-    return <section className="panel"><h2>Tema</h2>
+    return <section className="panel" data-ajuda="tema"><h2>Tema</h2>
         <p className="muted">Cada pessoa escolhe o seu; a escolha fica salva na sua conta.</p>
         <div className="theme-grid">{TEMAS.map((t) => <button key={t.id} type="button" className="theme-option" aria-pressed={atual === t.id} onClick={() => escolher(t.id)}>
             <span className="theme-preview" aria-hidden="true"><span className="side" style={{background: t.cores.side}}/><span className="body" style={{background: t.cores.bg}}>
@@ -192,7 +192,7 @@ export default function Configuracoes() {
         <section className="page-heading">
             <div><h1>Configurações</h1><p>Permissões exibidas são as aplicadas pela API para o usuário atual.</p></div>
         </section>
-        {canAction('mensagens_gerenciar') && <Abas abas={[{id: 'geral', rotulo: 'Geral'}, {id: 'mensagens', rotulo: 'Mensagens'}]} ativa={aba} onChange={setAba}/>}
+        {canAction('mensagens_gerenciar') && <Abas abas={[{id: 'geral', rotulo: 'Geral'}, {id: 'mensagens', rotulo: 'Mensagens'}]} ativa={aba} onChange={setAba} ajuda="config-abas"/>}
         {aba === 'mensagens' ? <MensagensConfig/> : <>
         <MinhaSenha/>
         {ehGestor(user?.cargo) && <Usuarios/>}

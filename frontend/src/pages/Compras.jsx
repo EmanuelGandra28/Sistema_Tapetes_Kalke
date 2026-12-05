@@ -59,7 +59,7 @@ export default function Compras() {
   const cancelar = (c) => { const motivo = ask('Motivo do cancelamento da compra:'); if (motivo) cancel.mutate({ id: c.id, motivo }); };
   const rows = q.data?.data?.content ?? [];
   return <>
-    <section className="page-heading"><div><h1>Compras</h1><p>Entradas de mercadoria e matéria-prima no estoque.</p></div>{canAction('compras_criar') && <button onClick={() => setOpen(true)}>Nova compra</button>}</section>
+    <section className="page-heading"><div><h1>Compras</h1><p>Entradas de mercadoria e matéria-prima no estoque.</p></div>{canAction('compras_criar') && <button data-ajuda="compras-nova" onClick={() => setOpen(true)}>Nova compra</button>}</section>
     {cancel.isError && <p className="error">{cancel.error.message}</p>}
     <section className="panel">{q.isPending ? <Loading /> : q.isError ? <Failure error={q.error} /> : rows.length ? <div className="table-wrap"><table><thead><tr><th>Nº</th><th>Data</th><th>Fornecedor</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>
       {rows.map((c) => <tr key={c.id}><td>{c.numeroCompra ?? "—"}</td><td>{date(c.dataCompra)}</td><td>{c.fornecedor ?? '—'}</td><td>{money(c.total)}</td><td><span className={`badge ${c.status === 'CANCELADA' ? 'inativo' : ''}`}>{c.status}</span></td>
