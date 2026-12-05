@@ -66,6 +66,11 @@ public final class MensagemCatalogo {
         add("BOTAO_WHATSAPP_CLIENTE", "Botão \"Chamar no WhatsApp\" (cliente sem comprar)", "Texto que já vem escrito quando um funcionário clica no botão do cliente.", Tipo.ATENDIMENTO,
                 List.of(NOME, LOJA), List.of(),
                 "Olá, {nome}! Aqui é da {loja}. Faz um tempinho que não nos vemos. Posso te ajudar com algum tapete?");
+        add("LEMBRETE_PARCELA", "Lembrete de parcela do crediário", "Texto que já vem escrito no botão \"Lembrar pelo WhatsApp\" da tela Contas a receber.", Tipo.ATENDIMENTO,
+                List.of(NOME, LOJA, new Variavel("parcela", "Número da parcela", "2/5"), new Variavel("valor", "Quanto falta pagar nesta parcela", "R$ 150,00"),
+                        new Variavel("vencimento", "Data de vencimento", "10/12/2026"), new Variavel("numero_venda", "Número da venda", "1234")),
+                List.of("valor", "vencimento"),
+                "Olá, {nome}! Aqui é da {loja}. Passando para lembrar da parcela {parcela} do seu crediário, no valor de {valor}, com vencimento em {vencimento}. Se já pagou, desconsidere esta mensagem. Obrigado!");
         add("ALERTA_PRODUCAO_DONA", "Alerta de produção para a dona", "Enviada à dona quando uma ordem de produção automática é criada.", Tipo.INTERNA,
                 List.of(LOJA, new Variavel("lista_tapetes", "Lista dos tapetes com estoque baixo ou esgotado (montada pelo sistema)", "1) Tapete Floral 2x3 — saldo 2, mínimo 5"),
                         new Variavel("link", "Endereço da ordem de produção no sistema", "https://sistema.exemplo.com.br/producao")),

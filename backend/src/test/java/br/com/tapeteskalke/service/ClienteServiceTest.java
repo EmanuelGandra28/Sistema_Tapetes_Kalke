@@ -18,7 +18,7 @@ class ClienteServiceTest {
     private final ClienteRepository repo = mock(ClienteRepository.class);
     private final VendaRepository vendas = mock(VendaRepository.class);
     private final Clock clock = Clock.fixed(Instant.parse("2026-11-14T15:00:00Z"), ZoneId.of("America/Sao_Paulo"));
-    private final ClienteService service = new ClienteService(repo, mock(AuditService.class), clock, vendas);
+    private final ClienteService service = new ClienteService(repo, mock(AuditService.class), clock, vendas, mock(ContasReceberService.class));
 
     private Venda venda(long numero, String data, String total, String status) {
         var v = new Venda();

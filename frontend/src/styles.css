@@ -367,3 +367,17 @@ tr.linha-marcada td { background:var(--primary-soft); }
 .rastreio-publico h2 { font-size:1.05rem; margin:18px 0 10px; }
 .rastreio-publico .situacao-atual .badge { font-size:1rem; padding:6px 12px; }
 .rastreio-publico > footer { text-align:center; }
+
+/* Crediário e Contas a receber */
+.crediario-venda { border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:10px; background:var(--surface-alt); }
+.parcelas-previa { list-style:none; margin:8px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.9rem; }
+.resumo-receber { display:flex; flex-wrap:wrap; gap:12px 32px; align-items:center; }
+.resumo-receber > div, .resumo-receber .resumo-item { display:grid; gap:2px; text-align:left; }
+.resumo-receber .resumo-item { background:none; border:0; padding:0; color:inherit; cursor:pointer; }
+.resumo-receber span { color:var(--text-muted); font-size:.85rem; }
+.resumo-receber strong { font-size:1.15rem; }
+.texto-perigo { color:var(--danger, #b42318); }
+td small.texto-perigo { display:block; }
+.linha-estornada td { opacity:.65; text-decoration:line-through; }
+.linha-estornada td:last-child, .linha-estornada td small { text-decoration:none; }
+.crediario-cliente { margin-top:8px; }

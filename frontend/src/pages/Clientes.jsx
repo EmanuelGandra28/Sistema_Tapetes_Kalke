@@ -25,7 +25,8 @@ const defaults = {
     cep: '',
     dataNascimento: '',
     observacoes: '',
-    statusCadastral: 'ATIVO'
+    statusCadastral: 'ATIVO',
+    limiteCredito: ''
 };
 const toForm = (c) => Object.fromEntries(Object.keys(defaults).map((k) => [k, c[k] ?? defaults[k]]));
 // Campos vazios vão como null (data vazia não é uma data válida para o servidor).
@@ -123,6 +124,7 @@ export default function Clientes() {
                 </select></label>
                 <label>Razão social<input maxLength="180" {...form.register('razaoSocial')}/></label>
                 <label>CNPJ<input maxLength="18" {...form.register('cnpj')}/></label>
+                <label>Limite do crediário (R$)<input type="number" min="0" step="0.01" placeholder="Vazio = sem limite" {...form.register('limiteCredito')}/></label>
                 <label className="full">Observações<input {...form.register('observacoes')}/></label>
                 {save.isError && <p className="error full">{save.error.message}</p>}
                 <footer>

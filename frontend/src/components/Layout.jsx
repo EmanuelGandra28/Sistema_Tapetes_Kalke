@@ -4,6 +4,7 @@ import {
     Box,
     ClipboardList,
     Factory,
+    HandCoins,
     LayoutDashboard,
     LogOut,
     MessageCircle,
@@ -21,7 +22,7 @@ import Ajuda from './Ajuda';
 import Novidades from './Novidades';
 import {CARGO_ROTULO} from '../services/permissoes';
 
-const links = [['dashboard', '/dashboard', 'Dashboard', LayoutDashboard], ['clientes', '/clientes', 'Clientes', Users], ['funcionarios', '/funcionarios', 'Funcionários', Users], ['produtos', '/produtos', 'Estoque', Box], ['vendas', '/vendas', 'Vendas', ShoppingBag], ['compras', '/compras', 'Compras', WalletCards], ['fornecedores', '/fornecedores', 'Fornecedores', Users], ['producao', '/ordens-producao', 'Produção', Factory], ['entregas', '/entregas', 'Entregas', Truck], ['envios', '/envios', 'Envios', PackageSearch], ['despesas', '/despesas', 'Despesas', Receipt],['reativacao', '/reativacao', 'Reativação', MessageCircle], ['relatorios', '/relatorios', 'Relatórios', BarChart3], ['configuracoes', '/configuracoes', 'Configurações', Settings]];
+const links = [['dashboard', '/dashboard', 'Dashboard', LayoutDashboard], ['clientes', '/clientes', 'Clientes', Users], ['funcionarios', '/funcionarios', 'Funcionários', Users], ['produtos', '/produtos', 'Estoque', Box], ['vendas', '/vendas', 'Vendas', ShoppingBag], ['compras', '/compras', 'Compras', WalletCards], ['fornecedores', '/fornecedores', 'Fornecedores', Users], ['producao', '/ordens-producao', 'Produção', Factory], ['entregas', '/entregas', 'Entregas', Truck], ['envios', '/envios', 'Envios', PackageSearch], ['contas_receber', '/contas-receber', 'Contas a receber', HandCoins], ['despesas', '/despesas', 'Despesas', Receipt],['reativacao', '/reativacao', 'Reativação', MessageCircle], ['relatorios', '/relatorios', 'Relatórios', BarChart3], ['configuracoes', '/configuracoes', 'Configurações', Settings]];
 export default function Layout({children}) {
     const {user, canPage, logout} = useAuth();
     const navigate = useNavigate();

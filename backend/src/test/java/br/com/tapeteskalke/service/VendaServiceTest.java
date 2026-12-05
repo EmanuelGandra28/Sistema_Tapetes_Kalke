@@ -30,8 +30,9 @@ class VendaServiceTest {
     private final Clock clock = Clock.fixed(Instant.parse("2026-10-27T15:00:00Z"), ZoneId.of("America/Sao_Paulo"));
     private final FuncionarioRepository funcionarios = mock(FuncionarioRepository.class);
     private final ProducaoService producao = mock(ProducaoService.class);
+    private final ContasReceberService contas = mock(ContasReceberService.class);
     private final VendaService service = new VendaService(vendas, clientes, produtos, funcionarios, estoque,
-            mock(PermissionService.class), current, numeros, clock, mock(EntregaRepository.class), mock(ClienteRepository.class), mock(CodigoService.class), producao, mock(EnvioService.class));
+            mock(PermissionService.class), current, numeros, clock, mock(EntregaRepository.class), mock(ClienteRepository.class), mock(CodigoService.class), producao, mock(EnvioService.class), contas);
     private Produto tapete;
 
     @BeforeEach
@@ -172,5 +173,30 @@ class VendaServiceTest {
         verify(estoque, never()).change(any(), eq("COMERCIAL"), any(), eq("ESTORNO_VENDA"), any(), any(), any());
         verify(producao).cancelarEncomendasDaVenda(eq(v), any());
         assertEquals("CANCELADA", v.getStatus());
+    }
+
+    @Test
+    void vendaNoCrediarioConfereOLimiteAntesDeGravarEGeraAsParcelas() {
+        var c = new br.com.tapeteskalke.dto.ContasReceberDtos.CrediarioRequest(3, LocalDate.of(2026, 11, 27), false);
+        var r = new VendaRequest("c1", null, null, BigDecimal.ZERO, "CREDIARIO", List.of(new VendaItem("p1", new BigDecimal("1"))), null, c);
+        service.create(r, "k1");
+        var ordem = inOrder(contas, vendas);
+        ordem.verify(contas).validar(any(Cliente.class), eq(new BigDecimal("99.90")), eq(LocalDate.of(2026, 10, 27)), eq(c));
+        ordem.verify(vendas).save(any(Venda.class));
+        ordem.verify(contas).gerarParcelas(any(Venda.class), eq(c));
+    }
+
+    @Test
+    void vendaForaDoCrediarioNaoGeraParcelasECancelamentoCancelaAsParcelas() {
+        service.create(venda("0", "1"), "k1");
+        verify(contas, never()).validar(any(), any(), any(), any());
+        verify(contas, never()).gerarParcelas(any(), any());
+        var salva = org.mockito.ArgumentCaptor.forClass(Venda.class);
+        verify(vendas).save(salva.capture());
+        var v = salva.getValue();
+        v.setId("v8");
+        when(vendas.detail("v8")).thenReturn(Optional.of(v));
+        service.cancel("v8", new br.com.tapeteskalke.dto.OperacaoDtos.CancelarRequest("desistiu"));
+        verify(contas).cancelarDaVenda(v);
     }
 }

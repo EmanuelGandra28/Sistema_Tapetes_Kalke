@@ -32,7 +32,7 @@ public class MensagemController {
     }
 
     // Textos dos botões de WhatsApp (wa.me) de outras telas: cada modelo só para quem abre a tela onde o botão fica.
-    private static final java.util.Map<String, String> BOTOES = java.util.Map.of("ENVIO_ENCOMENDA", "envios");
+    private static final java.util.Map<String, String> BOTOES = java.util.Map.of("ENVIO_ENCOMENDA", "envios", "LEMBRETE_PARCELA", "contas_receber");
 
     @GetMapping("/botao/{chave}")
     public ApiResponse<BotaoResponse> botao(@PathVariable String chave) {

@@ -24,8 +24,10 @@ public class DashboardService {
     private final ProdutoComponenteRepository fichas;
     private final PermissionService permissions;
     private final Clock clock;
+    private final ContasReceberService contas;
 
-    public DashboardService(VendaRepository vendas, ClienteRepository clientes, ProdutoRepository produtos, OrdemProducaoRepository ordens, EntregaRepository entregas, ProdutoComponenteRepository fichas, PermissionService permissions, Clock clock) {
+    public DashboardService(VendaRepository vendas, ClienteRepository clientes, ProdutoRepository produtos, OrdemProducaoRepository ordens, EntregaRepository entregas, ProdutoComponenteRepository fichas, PermissionService permissions, Clock clock, ContasReceberService contas) {
+        this.contas = contas;
         this.vendas = vendas;
         this.clientes = clientes;
         this.produtos = produtos;
@@ -110,6 +112,8 @@ public class DashboardService {
                 return item;
             }).toList());
         }
+        // Crediário: aviso de parcelas vencidas e das que vencem nos próximos 3 dias.
+        if (Boolean.TRUE.equals(paginas.get("contas_receber"))) m.put("contasReceber", contas.resumo());
         return m;
     }
 

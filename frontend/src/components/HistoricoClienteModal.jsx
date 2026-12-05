@@ -18,6 +18,12 @@ export default function HistoricoClienteModal({ cliente, onClose }) {
         <article><span>Ticket médio</span><strong>{money(h.ticketMedio)}</strong></article>
         <article><span>Última compra</span><strong>{date(h.ultimaCompra)}</strong></article>
       </section>
+      {h.crediario && (Number(h.crediario.emAberto) > 0 || h.crediario.limite != null) && <section className="cards compact crediario-cliente" aria-label="Crediário">
+        <article><span>Em aberto no crediário</span><strong>{money(h.crediario.emAberto)}</strong></article>
+        <article><span>Vencido</span><strong className={Number(h.crediario.vencido) > 0 ? 'texto-perigo' : undefined}>{money(h.crediario.vencido)}</strong></article>
+        <article><span>Limite</span><strong>{h.crediario.limite == null ? 'Sem limite' : money(h.crediario.limite)}</strong></article>
+        {h.crediario.disponivel != null && <article><span>Disponível</span><strong>{money(h.crediario.disponivel)}</strong></article>}
+      </section>}
       {h.vendas.length ? <ul className="history-list">{h.vendas.map((v) => <li key={v.id} className={v.status === 'CANCELADA' ? 'cancelada' : undefined}>
         <button type="button" className="history-row" aria-expanded={aberta === v.id} onClick={() => setAberta(aberta === v.id ? null : v.id)}>
           <span>#{v.numero} · {date(v.data)}</span>

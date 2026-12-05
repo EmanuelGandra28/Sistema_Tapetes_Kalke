@@ -78,14 +78,19 @@ export const AJUDA = {
     passos: [
       { texto: 'Escolha o cliente e o produto, informe a quantidade e clique em "Adicionar item". Repita para cada tapete.', acao: 'vendas_criar' },
       { texto: 'Escolha a forma de pagamento, dê desconto se for o caso e confira o total.', acao: 'vendas_criar' },
+      { texto: 'No "Crediário da loja", informe o número de parcelas e o 1º vencimento: as outras vencem no mesmo dia dos meses seguintes, sem juros. A prévia mostra cada parcela.', acao: 'vendas_criar' },
       { alvo: 'vendas-finalizar', texto: 'Clique em "Finalizar venda". Pagando por PIX, o QR Code aparece na hora.', acao: 'vendas_criar' },
-      { texto: 'No histórico, filtre por período e use "Exportar Excel". O histórico é dividido em páginas.' },
-      { texto: '"Cancelar venda" devolve o estoque e pede o motivo. Se a entrega já saiu para a rota, o cancelamento é bloqueado.', acao: 'vendas_cancelar' }
+      { texto: 'No histórico, filtre por período e use "Exportar Excel". O histórico é dividido em páginas. Em "Itens", a venda no crediário mostra também as parcelas.' },
+      { texto: '"Enviar" cadastra o envio da venda pelos Correios (tela Envios).', acao: 'envios_criar' },
+      { texto: '"Cancelar venda" devolve o estoque e pede o motivo. Se a entrega já saiu para a rota, o cancelamento é bloqueado. As parcelas em aberto do crediário são canceladas junto.', acao: 'vendas_cancelar' }
     ],
-    exemplos: ['Cliente leva 2 tapetes e ganha R$ 20 de desconto: adicione os 2 itens, digite 20 em Desconto e finalize.'],
+    exemplos: ['Cliente leva 2 tapetes e ganha R$ 20 de desconto: adicione os 2 itens, digite 20 em Desconto e finalize.',
+      'Venda de R$ 1.000,00 em 3 vezes no crediário: as parcelas ficam R$ 333,34 + R$ 333,33 + R$ 333,33 (o centavo que sobra vai na primeira).'],
     duvidas: [
       { p: 'Cliquei duas vezes em Finalizar. Duplicou?', r: 'Não. A mesma tentativa nunca gera duas vendas.' },
-      { p: 'Não acho o produto.', r: 'Só aparecem produtos ativos e marcados como "pode ser vendido".' }
+      { p: 'Não acho o produto.', r: 'Só aparecem produtos ativos e marcados como "pode ser vendido".' },
+      { p: 'O crediário foi recusado por limite.', r: 'O cliente tem um limite de crédito no cadastro e a venda passaria dele (somando o que já está em aberto). Quem tem a permissão "Vender no crediário acima do limite" (por padrão, o dono) vê uma caixa para confirmar.' },
+      { p: 'Cancelei uma venda no crediário que já tinha parcela paga.', r: 'As parcelas em aberto são canceladas. O que já foi recebido continua registrado em Contas a receber; a devolução do dinheiro é combinada com o cliente fora do sistema.' }
     ]
   },
   compras: {
@@ -142,6 +147,24 @@ export const AJUDA = {
       { texto: 'O entregador vê apenas as entregas dele.' }
     ],
     exemplos: [], duvidas: [{ p: 'Cancelei a venda. E a entrega?', r: 'A entrega pendente é cancelada junto. Se já estiver em rota, o cancelamento da venda é bloqueado.' }]
+  },
+  contasReceber: {
+    rota: '/contas-receber', pagina: 'contas_receber', titulo: 'Contas a receber',
+    resumo: 'Parcelas das vendas feitas no crediário da loja: o que está em aberto, o que venceu e o que já foi pago.',
+    passos: [
+      { alvo: 'contas-resumo', texto: 'No alto, o total em aberto, as parcelas vencidas e as que vencem em até 3 dias. Clique em "Vencidas" para ver só elas.' },
+      { alvo: 'contas-abas', texto: 'Use as abas (Em aberto, Vencidas, Pagas, Canceladas, Todas) e filtre por cliente ou pelo período de vencimento.' },
+      { alvo: 'contas-receber', texto: '"Receber" registra o pagamento: o valor (pode ser só uma parte), a forma (PIX, dinheiro, cartão...) e a data. Quando falta zero, a parcela fica paga.', acao: 'contas_receber_receber' },
+      { texto: '"Recebimentos" mostra o que já foi pago na parcela. Lançou errado? Use "Estornar" e escreva o motivo: o valor volta a ficar em aberto e nada é apagado.', acao: 'contas_receber_estornar' },
+      { texto: '"Lembrar pelo WhatsApp" abre a conversa com o cliente e um texto pronto (edite o texto em Configurações → Mensagens → Lembrete de parcela).' },
+      { texto: '"Exportar Excel" gera a planilha com os filtros escolhidos e os totais.' }
+    ],
+    exemplos: ['Parcela de R$ 300,00 e a cliente pagou R$ 100,00 em dinheiro: em "Receber", troque o valor para 100 e escolha Dinheiro. A parcela continua em aberto com R$ 200,00.'],
+    duvidas: [
+      { p: 'Tem juros ou multa por atraso?', r: 'Não, por enquanto. A tela mostra os dias de atraso, mas o valor da parcela não muda.' },
+      { p: 'Onde vejo quanto um cliente deve?', r: 'Em Clientes → Histórico do cliente: aparecem o total em aberto, o vencido, o limite e o disponível. Também dá para filtrar esta tela pelo cliente.' },
+      { p: 'Como defino o limite de crédito?', r: 'No cadastro do cliente, campo "Limite do crediário". Vazio = sem limite.' }
+    ]
   },
   envios: {
     rota: '/envios', pagina: 'envios', titulo: 'Envios (rastreio)',
