@@ -105,6 +105,9 @@
     <tr><td><b>Entregador</b></td><td>Dashboard e as entregas atribuídas a ele.</td></tr>
   </table>
   <div class="dica">Botões que você não tem permissão para usar simplesmente não aparecem. Se faltar algo, peça ao dono para liberar em Configurações › Permissões.</div>
+  <h3>Ajuda em cada tela</h3>
+  <p>O botão <span class="botao">Ajuda</span>, no canto de baixo, explica a tela aberta. Na <b>primeira vez</b> que você abre uma tela, um passeio rápido começa sozinho: a tela escurece, o botão ou campo de que o passo fala fica <b>destacado</b> e um balão explica o que fazer. Use <span class="botao">Próximo</span>, <span class="botao">Voltar</span> ou <span class="botao">Pular</span>; a tecla <b>Esc</b> fecha. Se o botão do passo não estiver na tela (por exemplo, porque o seu cargo não usa), o passo aparece no painel lateral. Para ver os passeios de novo: Configurações › Rever os tutoriais.</p>
+  <p>O ícone do sistema instalado no celular ou no computador é a logomarca da loja (o losango verde com TK). Se ainda aparecer o ícone antigo, remova o atalho e instale de novo.</p>
   <a class="topo" href="#inicio">↑ voltar ao índice</a>
 </section>
 
@@ -236,6 +239,10 @@
   <h3>Aba Sugestão de compra</h3>
   <p>Lista do que <b>falta de matéria-prima</b>: soma o que as ordens de produção abertas vão consumir, mais o estoque mínimo de produção, e desconta o que já existe. Mostra o fornecedor principal e o custo estimado.</p>
   <div class="exemplo">Malha: 10 kg em estoque, ordens abertas vão usar 8 kg e o mínimo é 5 kg → comprar <b>3 kg</b>. A R$ 12,50/kg, custo estimado R$ 37,50.</div>
+  <h3>Gerar a compra direto da sugestão</h3>
+  <ol class="passos"><li>Marque os itens que vai comprar (a caixinha do topo marca todos).</li><li>Confira a <b>quantidade</b> (já vem a sugerida) e o <b>custo unitário</b> (já vem o preço de custo do produto). Mude se o fornecedor passou outro valor.</li><li>Produto sem fornecedor principal mostra a lista de fornecedores: escolha um.</li><li>Clique em <span class="botao">Gerar compra</span> e confirme. O sistema cria <b>uma compra para cada fornecedor</b> e já dá entrada no estoque de <b>produção</b>.</li></ol>
+  <div class="exemplo">Malha e barbante são da Fios SA e a linha é da Linhas Ltda: marcando os três, saem 2 compras (nº 15 da Fios SA e nº 16 da Linhas Ltda). O número aparece na tela, com o atalho <b>Ver em Compras</b>.</div>
+  <p>Só aparece para quem pode criar compra. Se alguma das compras der erro, nenhuma é gravada.</p>
   <a class="topo" href="#inicio">↑ voltar ao índice</a>
 </section>
 
@@ -245,6 +252,7 @@
   <p class="onde">Menu › Compras. Registra o que chega dos fornecedores e coloca no estoque.</p>
   <ol class="passos"><li><span class="botao">Nova compra</span> e escolha o fornecedor (ou digite o nome, se não for cadastrado).</li><li>Adicione os produtos com <b>destino</b>: <b>Comercial</b> (pronto para vender) ou <b>Produção</b> (matéria-prima), quantidade e preço pago.</li><li><span class="botao">Registrar compra</span>: o estoque sobe na hora.</li></ol>
   <div class="exemplo">Chegaram 20 kg de malha a R$ 10,00: destino Produção. Total R$ 200,00, e o saldo de produção da malha sobe 20 kg.</div>
+  <p>Cada compra tem um <b>número</b> (nº 1, nº 2...), mostrado na primeira coluna da lista. Para matéria-prima que está faltando, é mais rápido usar <b>Estoque › Sugestão de compra › Gerar compra</b>.</p>
   <p><span class="botao">Cancelar</span> desfaz a entrada no estoque. Se o material já foi usado na produção, o sistema não deixa cancelar (não há como “devolver” o que já virou tapete).</p>
   <a class="topo" href="#inicio">↑ voltar ao índice</a>
 </section>
@@ -365,6 +373,7 @@
     <div><strong>Minha senha</strong>Qualquer pessoa troca a própria senha. Depois é preciso entrar de novo.</div>
     <div><strong>Tema</strong>Cada um escolhe as cores: Verde Kalke, Escuro, Areia e terracota, Azul-marinho ou Alto contraste (mais fácil de ler).</div>
     <div><strong>Usuários (Dono e Administrador)</strong>Criar acessos com e-mail, senha inicial e cargo; redefinir senha esquecida; <b>Desativar</b> (bloqueia, mas dá para reativar depois) ou <b>Excluir</b> (apaga o acesso de vez; o histórico de vendas continua). Ninguém exclui o próprio usuário, e o sistema sempre mantém ao menos um Dono ou Administrador ativo.</div>
+    <div><strong>Mensagens (quem pode gerenciar mensagens)</strong>Edita os textos enviados aos clientes, com campos automáticos e prévia. Ao editar, <span class="botao">Enviar teste para o meu número</span> abre o WhatsApp no seu aparelho com a prévia pronta (dados de exemplo); é só tocar em enviar. Na primeira vez, informe seu número com DDD: ele fica guardado só neste navegador.</div>
     <div><strong>Dados da loja (PIX)</strong>Chave PIX, nome do recebedor e cidade, usados no QR Code das vendas.</div>
     <div><strong>Permissões (Dono)</strong>Marca o que cada cargo vê (telas) e pode fazer (ações), agrupado por área. Passe o mouse num item para ver o nome técnico.</div>
   </div>

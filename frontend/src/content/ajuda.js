@@ -63,7 +63,8 @@ export const AJUDA = {
       { alvo: 'atualizar-site', texto: 'O site se atualiza sozinho a cada 6 horas. Para ver a mudança antes, use "Atualizar site" no topo da tela; ela aparece em 2 a 5 minutos.', acao: 'portfolio_publicar' },
       { texto: '"Ficha técnica" é a receita: quanto de cada matéria-prima vai em uma unidade do tapete. Sem ela, a produção automática não abre ordem.', acao: 'produtos_editar' },
       { texto: '"Ajustar estoque" corrige o saldo (positivo ou negativo) e exige um motivo, que fica registrado.', acao: 'estoque_ajustar' },
-      { alvo: 'estoque-abas', texto: 'Na aba "Movimentações" veja toda entrada e saída, com saldo antes e depois e quem fez. "Inventário" compara a contagem física com o sistema; "Sugestão de compra" lista o que falta de matéria-prima.' }
+      { alvo: 'estoque-abas', texto: 'Na aba "Movimentações" veja toda entrada e saída, com saldo antes e depois e quem fez. "Inventário" compara a contagem física com o sistema; "Sugestão de compra" lista o que falta de matéria-prima.' },
+      { alvo: 'gerar-compra', texto: 'Na "Sugestão de compra", marque os itens, ajuste a quantidade e o custo se precisar e clique em "Gerar compra": o sistema cria uma compra para cada fornecedor e já dá entrada no estoque de produção. Produto sem fornecedor pede que você escolha um.', acao: 'compras_criar' }
     ],
     exemplos: ['Você contou 12 tapetes na prateleira e o sistema diz 14. Em "Ajustar estoque" lance -2 com o motivo "contagem física".'],
     duvidas: [
@@ -91,13 +92,13 @@ export const AJUDA = {
     rota: '/compras', pagina: 'compras', titulo: 'Compras',
     resumo: 'Entrada de mercadoria e matéria-prima. Ao registrar, o estoque aumenta.',
     passos: [
-      { texto: 'A lista mostra cada compra com data, fornecedor, total e situação (Finalizada ou Cancelada). Ela é dividida em páginas.' },
+      { texto: 'A lista mostra cada compra com número, data, fornecedor, total e situação (Finalizada ou Cancelada). Ela é dividida em páginas.' },
       { alvo: 'compras-nova', texto: 'Clique em "Nova compra", escolha o fornecedor (ou digite um nome) e a data.', acao: 'compras_criar' },
       { texto: 'Adicione os itens, o destino do estoque (Comercial ou Produção), a quantidade e o preço unitário.', acao: 'compras_criar' },
       { texto: 'Para desfazer, use "Cancelar compra" com o motivo. Se o estoque já foi usado, o cancelamento é bloqueado.', acao: 'compras_cancelar' }
     ],
     exemplos: ['Chegaram 50 kg de malha: registre o item com destino "Produção" para o saldo de matéria-prima subir.'],
-    duvidas: [{ p: 'A compra entra no custo do tapete?', r: 'O custo usado nos relatórios vem do preço de custo do produto. Atualize o custo quando o fornecedor mudar o preço.' }]
+    duvidas: [{ p: 'A compra entra no custo do tapete?', r: 'O custo usado nos relatórios vem do preço de custo do produto. Atualize o custo quando o fornecedor mudar o preço.' }, { p: 'Dá para gerar a compra sem digitar tudo?', r: 'Sim. Em Estoque → Sugestão de compra, marque o que falta e use "Gerar compra". As compras criadas aparecem aqui com número.' }]
   },
   fornecedores: {
     rota: '/fornecedores', pagina: 'fornecedores', titulo: 'Fornecedores',
@@ -172,7 +173,7 @@ export const AJUDA = {
     passos: [
       { alvo: 'minha-senha', texto: 'Em "Minha senha" você troca a sua senha. Os outros aparelhos conectados saem da conta.' },
       { alvo: 'tema', texto: 'Escolha o tema que for mais confortável; ele fica salvo na sua conta.' },
-      { alvo: 'config-abas', texto: 'Na aba "Mensagens", edite os textos enviados aos clientes. Use os botões de campos e confira a prévia antes de salvar.', acao: 'mensagens_gerenciar' },
+      { alvo: 'config-abas', texto: 'Na aba "Mensagens", edite os textos enviados aos clientes. Use os botões de campos e confira a prévia antes de salvar. Para ver como fica no celular, use "Enviar teste para o meu número": o WhatsApp abre com a prévia pronta.', acao: 'mensagens_gerenciar' },
       { texto: 'Em "Alerta de produção por WhatsApp", informe o número da dona e ligue o aviso: quando o sistema abrir uma ordem automática, ela recebe a lista dos tapetes e as fotos.', acao: 'configuracoes_editar' },
       { texto: 'Em "Permissões", o Dono define o que cada cargo pode ver e fazer.', acao: 'configuracoes_editar' }
     ],

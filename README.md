@@ -68,6 +68,18 @@ A documentação da API fica em `/swagger-ui/index.html` quando `API_DOCS_ENABLE
 
 A cada push, o GitHub roda os testes do backend e o lint e build das telas (**Actions > Testes**). Um X vermelho no commit indica que algo quebrou.
 
+## Atualização de 05/12/2026
+
+- **Gerar compra pela Sugestão de compra** (Estoque → Sugestão de compra): marque os itens, ajuste quantidade e custo (o custo vem do preço de custo do produto) e clique em **Gerar compra**. É criada uma compra por fornecedor principal, pelo mesmo serviço da tela Compras (mesmas regras de estoque, tudo numa transação: se uma falhar, nenhuma é gravada). Produto sem fornecedor exige escolher um. Exige a permissão "Criar compra". Endpoint: `POST /api/v1/estoque/sugestao-compra/gerar`.
+- **Número da compra**: a migration `V23__numero_compra.sql` cria o número sequencial (as compras antigas são numeradas pela ordem de criação). Ela roda sozinha no Supabase no próximo deploy da API.
+- **Ajuda que aponta para a tela**: no passeio da primeira visita, cada passo com `alvo` (em `frontend/src/content/ajuda.js`) destaca o elemento marcado com `data-ajuda="<alvo>"` e mostra um balão com Próximo/Voltar/Pular; Esc fecha. Se o elemento não estiver na tela, o passo aparece no painel lateral.
+- **Configurações → Mensagens → "Enviar teste para o meu número"**: abre o WhatsApp (link `wa.me`, com 55) com a prévia preenchida com dados de exemplo. Não usa o gateway. O número fica guardado só no navegador.
+- **Ícones do aplicativo** (`frontend/public`): refeitos com a mesma arte da logomarca (`components/Logo.jsx`).
+
+## Documentos internos
+
+Prompts, planejamentos, briefings, a visão geral e o histórico de novidades ficam na pasta `privado/`, que está no `.gitignore` e não vai para o GitHub.
+
 ## Decisões de integridade
 
 - Valores monetários e quantidades usam `BigDecimal`.

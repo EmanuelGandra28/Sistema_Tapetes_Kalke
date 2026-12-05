@@ -3,6 +3,16 @@
 // Um item com `pagina` ou `acao` só aparece para quem tem essa permissão (ninguém vê novidade de uma tela que não pode abrir).
 export const NOVIDADES = [
   {
+    id: '2026.12.05', data: '2026-12-05', titulo: 'Gerar compra pela sugestão, ajuda que aponta e teste de mensagens',
+    itens: [
+      { titulo: 'Gerar compra pela Sugestão de compra', texto: 'Em Estoque → Sugestão de compra, marque os itens, ajuste a quantidade e o custo se precisar e clique em "Gerar compra". O sistema cria uma compra para cada fornecedor e já dá entrada no estoque de produção. Produto sem fornecedor pede a escolha de um.', acao: 'compras_criar', rota: '/produtos' },
+      { titulo: 'Compras com número', texto: 'Cada compra agora tem um número (nº 1, nº 2...), mostrado na lista de Compras e depois de gerar uma compra pela sugestão.', pagina: 'compras', rota: '/compras' },
+      { titulo: 'Ajuda que aponta para a tela', texto: 'No passeio da primeira visita, cada passo destaca o botão ou campo de verdade e mostra um balão ao lado dele, com Próximo, Voltar e Pular. A tecla Esc fecha.' },
+      { titulo: 'Testar mensagem no seu WhatsApp', texto: 'Em Configurações → Mensagens, ao editar um texto, o botão "Enviar teste para o meu número" abre o WhatsApp com a prévia pronta (com dados de exemplo). O número fica guardado só no seu navegador.', acao: 'mensagens_gerenciar', rota: '/configuracoes' },
+      { titulo: 'Ícone do aplicativo com a logomarca', texto: 'O ícone do sistema instalado no celular e no computador agora é igual à logomarca da loja. Se o ícone antigo continuar aparecendo, remova o atalho e instale de novo.' }
+    ]
+  },
+  {
     id: '2026.11.21', data: '2026-11-21', titulo: 'Relatórios, fotos, mensagens e reativação de clientes',
     itens: [
       { titulo: 'Relatórios com gráficos e frases simples', texto: 'A aba Resumo mostra quanto você vendeu e quanto sobrou, comparando com o período anterior, com gráficos de vendas por dia, forma de pagamento e produtos mais vendidos. Há atalhos de período (hoje, 7 dias, este mês...).', pagina: 'relatorios', rota: '/relatorios' },
