@@ -310,3 +310,11 @@ a.button { display:inline-block; border-radius:8px; padding:.65rem 1rem; color:v
 .novidade-versao h3 { margin:.2rem 0; } .novidade-itens { list-style:none; padding:0; margin:.8rem 0 0; display:grid; gap:.9rem; }
 .novidade-itens li { padding:.7rem .9rem; border-left:4px solid var(--accent); background:var(--surface-alt); border-radius:0 8px 8px 0; } .novidade-itens p { margin:.3rem 0; line-height:1.45; color:var(--label); }
 @media (max-width:620px) { .novidades-botao span { display:none; } }
+
+/* Sugestão de compra > Gerar compra */
+.input-curto { width:95px; }
+tr.linha-marcada td { background:var(--primary-soft); }
+.gerar-compra { margin-top:.75rem; }
+.gerar-compra .hint { margin:0; align-self:center; }
+.sucesso-compra { border-left:4px solid var(--primary); }
+.sucesso-compra p { margin:.35rem 0 0; }

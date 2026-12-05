@@ -15,6 +15,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Compra extends BaseAuditEntity {
+    @Column(name = "numero_compra", nullable = false)
+    private Long numeroCompra;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_fornecedor")
     private Fornecedor fornecedor;

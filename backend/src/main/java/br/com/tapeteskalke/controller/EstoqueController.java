@@ -86,4 +86,10 @@ public class EstoqueController {
         permissions.page("produtos");
         return ApiResponse.ok(sugestao.calcular());
     }
+
+    // Botão "Gerar compra": uma compra por fornecedor com os itens marcados (permissão: a mesma de criar compra).
+    @PostMapping("/sugestao-compra/gerar")
+    public org.springframework.http.ResponseEntity<ApiResponse<List<CompraResponse>>> gerarCompras(@Valid @RequestBody SugestaoCompraService.GerarComprasRequest r) {
+        return org.springframework.http.ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(sugestao.gerarCompras(r)));
+    }
 }

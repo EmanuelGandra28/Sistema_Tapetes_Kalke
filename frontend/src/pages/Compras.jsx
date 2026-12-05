@@ -61,8 +61,8 @@ export default function Compras() {
   return <>
     <section className="page-heading"><div><h1>Compras</h1><p>Entradas de mercadoria e matéria-prima no estoque.</p></div>{canAction('compras_criar') && <button onClick={() => setOpen(true)}>Nova compra</button>}</section>
     {cancel.isError && <p className="error">{cancel.error.message}</p>}
-    <section className="panel">{q.isPending ? <Loading /> : q.isError ? <Failure error={q.error} /> : rows.length ? <div className="table-wrap"><table><thead><tr><th>Data</th><th>Fornecedor</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>
-      {rows.map((c) => <tr key={c.id}><td>{date(c.dataCompra)}</td><td>{c.fornecedor ?? '—'}</td><td>{money(c.total)}</td><td><span className={`badge ${c.status === 'CANCELADA' ? 'inativo' : ''}`}>{c.status}</span></td>
+    <section className="panel">{q.isPending ? <Loading /> : q.isError ? <Failure error={q.error} /> : rows.length ? <div className="table-wrap"><table><thead><tr><th>Nº</th><th>Data</th><th>Fornecedor</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>
+      {rows.map((c) => <tr key={c.id}><td>{c.numeroCompra ?? "—"}</td><td>{date(c.dataCompra)}</td><td>{c.fornecedor ?? '—'}</td><td>{money(c.total)}</td><td><span className={`badge ${c.status === 'CANCELADA' ? 'inativo' : ''}`}>{c.status}</span></td>
         <td>{canAction('compras_cancelar') && c.status === 'FINALIZADA' && <button className="link danger" onClick={() => cancelar(c)}>Cancelar compra</button>}</td></tr>)}
     </tbody></table></div> : <Empty />}<Paginacao page={pagina} data={q.data?.data} onChange={setPagina} /></section>
     {open && <NovaCompra onClose={() => setOpen(false)} onDone={refresh} />}
