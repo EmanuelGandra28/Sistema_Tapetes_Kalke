@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { produtoDefaults, produtoParaForm, produtoParaPayload } from './produto';
+import { produtoDefaults, produtoParaForm, produtoParaPayload, situacaoSite } from './produto';
 
 describe('produtoParaPayload', () => {
   it('converte números, inclusive a ordem do portfólio', () => {
@@ -35,5 +35,30 @@ describe('produtoParaForm', () => {
     expect(f.portfolioModo).toBe('GALERIA');
     expect(f.portfolioLinha).toBe('SALA');
     expect(f.portfolioSelo).toBe('');
+  });
+});
+
+describe('situacaoSite', () => {
+  const tapete = { ...produtoDefaults, tipo: 'TAPETE', ativo: true, portfolioModo: 'VENDA', portfolioLinha: 'COZINHA', precoVenda: 119.9 };
+  it('aparece quando é tapete ativo marcado para o site, com preço, linha e foto', () => {
+    expect(situacaoSite(tapete, true)).toEqual({ aparece: true, motivos: [], avisos: [] });
+  });
+  it('explica cada motivo de não aparecer', () => {
+    const s = situacaoSite({ ...tapete, portfolioModo: 'NENHUM', tipo: 'MALHA', ativo: false }, true);
+    expect(s.aparece).toBe(false);
+    expect(s.motivos).toHaveLength(3);
+    expect(s.motivos[0]).toMatch(/Não aparece/);
+    expect(s.motivos[1]).toMatch(/MALHA/);
+    expect(s.motivos[2]).toMatch(/inativo/);
+  });
+  it('avisa sem preço, sem linha e sem foto, mas ainda aparece', () => {
+    const s = situacaoSite({ ...tapete, precoVenda: 0, portfolioLinha: '' }, false);
+    expect(s.aparece).toBe(true);
+    expect(s.avisos.join(' ')).toMatch(/Sob consulta/);
+    expect(s.avisos.join(' ')).toMatch(/sem linha/);
+    expect(s.avisos.join(' ')).toMatch(/sem imagem/);
+  });
+  it('na galeria não exige preço nem linha', () => {
+    expect(situacaoSite({ ...tapete, portfolioModo: 'GALERIA', precoVenda: 0, portfolioLinha: '' }, true).avisos).toEqual([]);
   });
 });

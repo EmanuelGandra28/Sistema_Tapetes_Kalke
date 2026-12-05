@@ -333,3 +333,9 @@ tr.linha-marcada td { background:var(--primary-soft); }
 @media (prefers-reduced-motion: reduce) { .ajuda-destaque { transition:none; } }
 .enviar-teste { display:flex; flex-wrap:wrap; gap:.5rem .8rem; align-items:end; margin:.2rem 0 .8rem; }
 .enviar-teste .hint { flex-basis:100%; }
+
+/* Produtos > Site: situação do tapete no site */
+.situacao-site { padding:.7rem .9rem; border-radius:10px; border-left:4px solid var(--success); background:var(--success-soft); color:var(--text); }
+.situacao-site.nao-aparece { border-left-color:var(--warning); background:var(--warning-soft); }
+.situacao-site ul { margin:.4rem 0 .2rem; padding-left:1.2rem; line-height:1.45; }
+.situacao-site small { display:block; color:var(--label); }

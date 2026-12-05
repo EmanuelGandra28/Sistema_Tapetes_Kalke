@@ -20,7 +20,7 @@ import { DICAS } from '../content/ajuda';
 import FotoProduto, { useFotosPrincipais } from '../components/FotoProduto';
 import FotosProdutoModal from '../components/FotosProdutoModal';
 
-import { produtoDefaults as defaults, produtoParaForm as toForm, produtoParaPayload as toPayload } from '../utils/produto';
+import { produtoDefaults as defaults, produtoParaForm as toForm, produtoParaPayload as toPayload, situacaoSite } from '../utils/produto';
 
 function AjusteModal({ produto, onClose, onDone }) {
   const [saldo, setSaldo] = useState('COMERCIAL'); const [quantidade, setQuantidade] = useState(''); const [observacao, setObservacao] = useState('');
@@ -60,6 +60,8 @@ export default function Produtos() {
   const remove = useMutation({ mutationFn: (id) => api.delete(`/produtos/${id}`), onSuccess: refresh });
   const atualizarSite = useMutation({ mutationFn: () => api.post('/portfolio/publicar') });
   const modoSite = form.watch('portfolioModo');
+  const valoresSite = form.watch(['portfolioModo', 'tipo', 'ativo', 'precoVenda', 'portfolioLinha']);
+  const site = situacaoSite({ portfolioModo: valoresSite[0], tipo: valoresSite[1], ativo: valoresSite[2], precoVenda: valoresSite[3], portfolioLinha: valoresSite[4] }, Boolean(editing?.id && fotosPrincipais[editing.id]));
   const excluir = (p) => { if (window.confirm(`Excluir o produto "${p.nome}"? O histórico de vendas é mantido.`)) remove.mutate(p.id); };
   const options = (list, fallback) => (list.length ? list : fallback.map((codigo) => ({ codigo, nome: codigo }))).map((o) => <option key={o.codigo} value={o.codigo}>{o.nome}</option>);
   const rows = q.data?.data?.content ?? [];
@@ -107,6 +109,11 @@ export default function Produtos() {
         <label className="full">Observações<input {...form.register('observacoes')} /></label>
         <h3 className="full">Site (portfólio)</h3>
         <label>Aparece no site?<select {...form.register('portfolioModo')}><option value="NENHUM">Não aparece</option><option value="VENDA">Sim, à venda (com preço)</option><option value="GALERIA">Só como foto na galeria</option></select></label>
+        <div className={`situacao-site full ${site.aparece ? 'aparece' : 'nao-aparece'}`} role="status" aria-live="polite">
+          <strong>{site.aparece ? (site.avisos.length ? 'Vai aparecer no site, mas confira:' : 'Vai aparecer no site.') : 'Este tapete NÃO vai aparecer no site, porque:'}</strong>
+          {(site.motivos.length > 0 || site.avisos.length > 0) && <ul>{[...site.motivos, ...(site.aparece ? site.avisos : [])].map((m) => <li key={m}>{m}</li>)}</ul>}
+          {site.aparece && <small>Salvando agora, ele entra no site na próxima atualização (automática a cada 6 horas ou pelo botão "Atualizar site").</small>}
+        </div>
         {modoSite !== 'NENHUM' && <>
           <label>Linha<select {...form.register('portfolioLinha')} required={modoSite === 'VENDA'}><option value="">Escolha…</option><option value="BANHEIRO">Banheiro</option><option value="COZINHA">Cozinha</option><option value="SALA">Sala</option><option value="OUTRA">Outra</option></select></label>
           <label className="full">Descrição para o site<input maxLength="500" placeholder="Ex.: Tulipas vermelhas e amarelas, feitas à mão" {...form.register('portfolioDescricao')} /></label>
