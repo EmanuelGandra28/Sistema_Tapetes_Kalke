@@ -1,4 +1,5 @@
 // Apoio da aba "Mensagens": o servidor é quem decide o que vale; aqui só se ajuda quem escreve a ver o resultado na hora.
+import { linkWhatsapp, telefoneWhatsapp } from './whatsapp';
 
 export const TIPOS_MENSAGEM = {
   AVISO_PEDIDO: { rotulo: 'Aviso de pedido', dica: 'Vai para quem fez a compra' },
@@ -46,3 +47,33 @@ export function inserirCampo(texto, inicio, fim, campo) {
   const marca = `{${campo}}`;
   return { texto: texto.slice(0, inicio) + marca + texto.slice(fim), cursor: inicio + marca.length };
 }
+
+// "Enviar teste para o meu número": abre o WhatsApp (wa.me) com a prévia já escrita. Nada passa pelo gateway.
+// O número escolhido fica guardado só neste navegador.
+export const CHAVE_NUMERO_TESTE = 'kalke:mensagens:numero-teste';
+
+export function lerNumeroTeste(storage = globalThis.localStorage) {
+  try { return telefoneWhatsapp(storage?.getItem(CHAVE_NUMERO_TESTE)); } catch { return null; }
+}
+
+// Guarda o número (só dígitos, com 55) e devolve o que foi guardado; null se o número não parece um celular/telefone válido.
+export function guardarNumeroTeste(numero, storage = globalThis.localStorage) {
+  const limpo = telefoneWhatsapp(numero);
+  if (!limpo) return null;
+  try { storage?.setItem(CHAVE_NUMERO_TESTE, limpo); } catch { /* navegador sem armazenamento: vale só agora */ }
+  return limpo;
+}
+
+export function esquecerNumeroTeste(storage = globalThis.localStorage) {
+  try { storage?.removeItem(CHAVE_NUMERO_TESTE); } catch { /* nada a fazer */ }
+}
+
+// 5527999998888 -> (27) 99999-8888
+export function formatarTelefone(numero) {
+  const d = String(numero ?? '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return d;
+}
+
+export const linkTeste = (numero, texto, modelo) => linkWhatsapp(numero, previa(texto, modelo.variaveis, modelo.rodapeSaida));

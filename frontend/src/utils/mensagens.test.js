@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { camposDesconhecidos, camposFaltando, inserirCampo, previa, problemas, TAMANHO_MAXIMO } from './mensagens';
+import { camposDesconhecidos, camposFaltando, esquecerNumeroTeste, formatarTelefone, guardarNumeroTeste, inserirCampo, lerNumeroTeste, linkTeste, previa, problemas, TAMANHO_MAXIMO } from './mensagens';
 
 const modelo = {
   variaveis: [{ nome: 'nome', exemplo: 'Maria' }, { nome: 'loja', exemplo: 'Tapetes Kalke' }, { nome: 'lista_tapetes', exemplo: '1) Tapete A' }],
@@ -43,5 +43,30 @@ describe('inserirCampo', () => {
   it('insere no cursor e troca a seleção', () => {
     expect(inserirCampo('Olá, !', 5, 5, 'nome')).toEqual({ texto: 'Olá, {nome}!', cursor: 11 });
     expect(inserirCampo('Olá, XXXX!', 5, 9, 'nome').texto).toBe('Olá, {nome}!');
+  });
+});
+
+describe('Enviar teste para o meu número', () => {
+  const memoria = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) }; };
+  it('guarda o número com 55 só neste navegador e lê de volta', () => {
+    const s = memoria();
+    expect(lerNumeroTeste(s)).toBeNull();
+    expect(guardarNumeroTeste('(27) 99999-8888', s)).toBe('5527999998888');
+    expect(lerNumeroTeste(s)).toBe('5527999998888');
+    esquecerNumeroTeste(s);
+    expect(lerNumeroTeste(s)).toBeNull();
+  });
+  it('recusa número inválido sem guardar nada', () => {
+    const s = memoria();
+    expect(guardarNumeroTeste('123', s)).toBeNull();
+    expect(lerNumeroTeste(s)).toBeNull();
+  });
+  it('abre o WhatsApp com a prévia preenchida com os dados de exemplo', () => {
+    const link = linkTeste('27999998888', 'Olá, {nome}!', { ...modelo, rodapeSaida: 'Responda SAIR para não receber.' });
+    expect(link).toBe(`https://wa.me/5527999998888?text=${encodeURIComponent('Olá, Maria!\n\nResponda SAIR para não receber.')}`);
+  });
+  it('mostra o número no formato brasileiro', () => {
+    expect(formatarTelefone('5527999998888')).toBe('(27) 99999-8888');
+    expect(formatarTelefone('552733334444')).toBe('(27) 3333-4444');
   });
 });

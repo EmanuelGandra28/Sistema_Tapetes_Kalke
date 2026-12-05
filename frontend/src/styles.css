@@ -331,3 +331,5 @@ tr.linha-marcada td { background:var(--primary-soft); }
 .ajuda-balao-texto { margin:.5rem 0 .8rem; line-height:1.5; }
 .ajuda-balao-rodape { margin:.5rem 0 0; text-align:right; font-size:.85rem; }
 @media (prefers-reduced-motion: reduce) { .ajuda-destaque { transition:none; } }
+.enviar-teste { display:flex; flex-wrap:wrap; gap:.5rem .8rem; align-items:end; margin:.2rem 0 .8rem; }
+.enviar-teste .hint { flex-basis:100%; }

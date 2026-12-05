@@ -4,7 +4,9 @@ import { api } from '../services/api';
 import { Loading, Failure } from './State';
 import Modal from './Modal';
 import { date } from '../utils/format';
-import { inserirCampo, previa, problemas, TAMANHO_MAXIMO, TIPOS_MENSAGEM } from '../utils/mensagens';
+import { esquecerNumeroTeste, formatarTelefone, guardarNumeroTeste, inserirCampo, lerNumeroTeste, linkTeste, previa, problemas, TAMANHO_MAXIMO, TIPOS_MENSAGEM } from '../utils/mensagens';
+import { telefoneWhatsapp } from '../utils/whatsapp';
+import { useAuth } from '../contexts/AuthContext';
 
 function HistoricoModelo({ modelo, onRestaurado }) {
   const q = useQuery({ queryKey: ['mensagens', modelo.chave, 'historico'], queryFn: () => api.get(`/mensagens/${modelo.chave}/historico`) });
@@ -21,6 +23,34 @@ function HistoricoModelo({ modelo, onRestaurado }) {
     </article>)}
     {restaurar.isError && <p className="error">{restaurar.error.message}</p>}
   </div>;
+}
+
+// "Enviar teste para o meu número": abre o WhatsApp no aparelho com a prévia já escrita (dados de exemplo). Não usa o gateway.
+// O número vem do que a pessoa guardou neste navegador; se não houver, sugere o WhatsApp da dona (Alerta de produção).
+function EnviarTeste({ texto, modelo }) {
+  const { canAction } = useAuth();
+  const alerta = useQuery({ queryKey: ['alerta-producao'], queryFn: () => api.get('/alertas-producao'), enabled: canAction('configuracoes_editar'), retry: false });
+  const [numero, setNumero] = useState(() => lerNumeroTeste());
+  const [digitado, setDigitado] = useState(null);
+  const [erro, setErro] = useState(null);
+  const sugerido = telefoneWhatsapp(alerta.data?.data?.whatsapp);
+  const abrir = (n) => { const link = linkTeste(n, texto, modelo); if (link) window.open(link, '_blank', 'noopener'); };
+  const guardarEEnviar = (e) => {
+    e.preventDefault();
+    const salvo = guardarNumeroTeste(digitado ?? sugerido ?? '');
+    if (!salvo) { setErro('Número inválido. Informe DDD + número, por exemplo (27) 99999-8888.'); return; }
+    setErro(null); setNumero(salvo); setDigitado(null); abrir(salvo);
+  };
+  if (numero) return <div className="enviar-teste">
+    <button type="button" className="secondary" onClick={() => abrir(numero)}>Enviar teste para o meu número</button>
+    <small className="hint">Abre o WhatsApp para {formatarTelefone(numero)} com a prévia pronta; é só tocar em enviar. <button type="button" className="link" onClick={() => { esquecerNumeroTeste(); setNumero(null); }}>Trocar número</button></small>
+  </div>;
+  return <form className="enviar-teste" onSubmit={guardarEEnviar}>
+    <label>Seu WhatsApp para o teste (com DDD)<input inputMode="tel" maxLength="20" placeholder="(27) 99999-8888" value={digitado ?? (sugerido ? formatarTelefone(sugerido) : '')} onChange={(e) => setDigitado(e.target.value)} /></label>
+    <button type="submit" className="secondary">Enviar teste para o meu número</button>
+    <small className="hint">O número fica guardado só neste navegador. O WhatsApp abre com a prévia pronta; nada é enviado sozinho.</small>
+    {erro && <p className="error" role="alert">{erro}</p>}
+  </form>;
 }
 
 function Editor({ modelo, onClose }) {
@@ -54,6 +84,7 @@ function Editor({ modelo, onClose }) {
     <small className={texto.length > TAMANHO_MAXIMO ? 'error' : 'hint'}>{texto.length} de {TAMANHO_MAXIMO} caracteres</small>
     {erros.map((e) => <p key={e} className="error">{e}</p>)}
     <div className="previa-whatsapp"><small>Assim o cliente vai ver (com dados de exemplo):</small><p>{previa(texto, modelo.variaveis, modelo.rodapeSaida)}</p></div>
+    <EnviarTeste texto={texto} modelo={modelo} />
     {modelo.rodapeSaida && <p className="hint">A frase "{modelo.rodapeSaida}" é acrescentada pelo sistema em todas as campanhas e não pode ser apagada.</p>}
     {avisos.map((a) => <p key={a} className="aviso">{a}</p>)}
     {(salvar.isError || restaurar.isError) && <p className="error">{(salvar.error ?? restaurar.error).message}</p>}
