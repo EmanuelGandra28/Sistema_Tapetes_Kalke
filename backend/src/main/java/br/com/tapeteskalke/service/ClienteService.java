@@ -3,7 +3,7 @@ import br.com.tapeteskalke.dto.*; import br.com.tapeteskalke.dto.ClienteDtos.*; 
 @Service public class ClienteService { private final ClienteRepository repo; private final AuditService audit; private final Clock clock; private final br.com.tapeteskalke.repository.VendaRepository vendas; public ClienteService(ClienteRepository repo,AuditService audit,Clock clock,br.com.tapeteskalke.repository.VendaRepository vendas){this.repo=repo;this.audit=audit;this.clock=clock;this.vendas=vendas;}
  @Transactional(readOnly=true) public Historico historico(String id){
   var c=active(id);
-  var lista=vendas.historyByClient(id).stream().map(v->new HistoricoVenda(v.getId(),v.getNumeroVenda(),v.getDataVenda(),v.getStatus(),v.getFormaPagamento(),v.getDesconto(),v.getTotalVenda(),v.getItens().stream().map(i->new HistoricoItem(i.getProdutoNomeSnapshot(),i.getQuantidade(),i.getPrecoUnitario(),i.getSubtotal())).toList())).toList();
+  var lista=vendas.historyByClient(id).stream().map(v->new HistoricoVenda(v.getId(),v.getNumeroVenda(),v.getDataVenda(),v.getStatus(),v.getFormaPagamento(),v.getDesconto(),v.getTotalVenda(),v.getItens().stream().map(i->new HistoricoItem(i.getProdutoNomeSnapshot(),i.getQuantidade(),i.getPrecoUnitario(),i.getSubtotal(),SobMedida.descrever(i.getLarguraM(),i.getComprimentoM(),i.getAreaM2(),i.getPrecoM2()))).toList())).toList();
   var finalizadas=lista.stream().filter(v->"FINALIZADA".equals(v.status())).toList();
   var total=finalizadas.stream().map(HistoricoVenda::total).reduce(java.math.BigDecimal.ZERO,java.math.BigDecimal::add);
   var ticket=finalizadas.isEmpty()?java.math.BigDecimal.ZERO:total.divide(java.math.BigDecimal.valueOf(finalizadas.size()),2,java.math.RoundingMode.HALF_UP);

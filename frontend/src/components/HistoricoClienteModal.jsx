@@ -24,7 +24,7 @@ export default function HistoricoClienteModal({ cliente, onClose }) {
           <span>{v.status === 'CANCELADA' && <span className="badge inativo">Cancelada</span>} {money(v.total)}</span>
         </button>
         {aberta === v.id && <table><thead><tr><th>Produto</th><th>Qtd.</th><th>Preço</th><th>Subtotal</th></tr></thead><tbody>
-          {v.itens.map((i, idx) => <tr key={idx}><td>{i.produto}</td><td>{i.quantidade}</td><td>{money(i.precoUnitario)}</td><td>{money(i.subtotal)}</td></tr>)}
+          {v.itens.map((i, idx) => <tr key={idx}><td>{i.produto}{i.medidas && <small> sob medida {i.medidas}</small>}</td><td>{i.quantidade}</td><td>{money(i.precoUnitario)}</td><td>{money(i.subtotal)}</td></tr>)}
           {Number(v.desconto) > 0 && <tr><td colSpan={3}>Desconto</td><td>− {money(v.desconto)}</td></tr>}
         </tbody></table>}
       </li>)}</ul> : <Empty>Este cliente ainda não comprou.</Empty>}

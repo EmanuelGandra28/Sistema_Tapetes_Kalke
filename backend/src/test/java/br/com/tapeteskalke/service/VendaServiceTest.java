@@ -29,8 +29,9 @@ class VendaServiceTest {
     private final NumeroService numeros = mock(NumeroService.class);
     private final Clock clock = Clock.fixed(Instant.parse("2026-10-27T15:00:00Z"), ZoneId.of("America/Sao_Paulo"));
     private final FuncionarioRepository funcionarios = mock(FuncionarioRepository.class);
+    private final ProducaoService producao = mock(ProducaoService.class);
     private final VendaService service = new VendaService(vendas, clientes, produtos, funcionarios, estoque,
-            mock(PermissionService.class), current, numeros, clock, mock(EntregaRepository.class), mock(ClienteRepository.class), mock(CodigoService.class));
+            mock(PermissionService.class), current, numeros, clock, mock(EntregaRepository.class), mock(ClienteRepository.class), mock(CodigoService.class), producao);
     private Produto tapete;
 
     @BeforeEach
@@ -119,5 +120,57 @@ class VendaServiceTest {
         var salva = org.mockito.ArgumentCaptor.forClass(Venda.class);
         verify(vendas).save(salva.capture());
         assertNull(salva.getValue().getVendedor());
+    }
+
+    // ---- Tapete sob medida ----
+    private VendaRequest sobMedida(String largura, String comprimento, String quantidade) {
+        return new VendaRequest("c1", null, null, BigDecimal.ZERO, "PIX",
+                List.of(new VendaItem("p1", new BigDecimal(quantidade), largura == null ? null : new BigDecimal(largura), comprimento == null ? null : new BigDecimal(comprimento))), null);
+    }
+
+    @Test
+    void sobMedidaCalculaPeloM2NaoBaixaEstoqueEAbreOrdemDaVenda() {
+        tapete.setPrecoM2(new BigDecimal("80.00"));
+        var r = service.create(sobMedida("1.50", "2.00", "1"), "k1");
+        assertEquals(new BigDecimal("240.00"), r.total());
+        var salva = org.mockito.ArgumentCaptor.forClass(Venda.class);
+        verify(vendas).save(salva.capture());
+        var item = salva.getValue().getItens().get(0);
+        assertTrue(item.isSobMedida());
+        assertEquals(new BigDecimal("3.0000"), item.getAreaM2());
+        assertEquals(new BigDecimal("80.00"), item.getPrecoM2());
+        assertEquals(new BigDecimal("240.00"), item.getPrecoUnitario());
+        verify(producao).encomendaDaVenda(salva.getValue(), item);
+        verify(estoque, never()).change(any(), any(), any(), any(), any(), any(), any());
+    }
+
+    @Test
+    void sobMedidaComDuasPecasMultiplicaOPrecoArredondado() {
+        tapete.setPrecoM2(new BigDecimal("49.90"));
+        var r = service.create(sobMedida("1.33", "1.77", "2"), "k1");
+        // 1,33 × 1,77 = 2,3541 m² × 49,90 = 117,47 por peça
+        assertEquals(new BigDecimal("234.94"), r.subtotal());
+    }
+
+    @Test
+    void sobMedidaSemPrecoM2NoProdutoERecusada() {
+        var e = assertThrows(BusinessException.class, () -> service.create(sobMedida("1.00", "1.00", "1"), "k1"));
+        assertEquals("PRODUTO_SEM_PRECO_M2", e.code());
+        verifyNoInteractions(producao);
+    }
+
+    @Test
+    void cancelarVendaSobMedidaNaoDevolveAoEstoqueECancelaAEncomenda() {
+        tapete.setPrecoM2(new BigDecimal("80.00"));
+        service.create(sobMedida("1.00", "2.00", "1"), "k1");
+        var salva = org.mockito.ArgumentCaptor.forClass(Venda.class);
+        verify(vendas).save(salva.capture());
+        var v = salva.getValue();
+        v.setId("v9");
+        when(vendas.detail("v9")).thenReturn(Optional.of(v));
+        service.cancel("v9", new br.com.tapeteskalke.dto.OperacaoDtos.CancelarRequest("desistiu"));
+        verify(estoque, never()).change(any(), eq("COMERCIAL"), any(), eq("ESTORNO_VENDA"), any(), any(), any());
+        verify(producao).cancelarEncomendasDaVenda(eq(v), any());
+        assertEquals("CANCELADA", v.getStatus());
     }
 }

@@ -24,7 +24,7 @@ class ProdutoPortfolioTest {
     private static Request pedido(String modo, String linha, String descricao, Integer ordem, String selo) {
         return new Request("Conjunto Tulipas", "TAPETE", null, "Vermelho", "3 peças", "UNIDADE", true, false,
                 BigDecimal.ONE, BigDecimal.ONE, BigDecimal.TEN, new BigDecimal("119.90"), null, null, null, true,
-                modo, linha, descricao, ordem, selo);
+                modo, linha, descricao, ordem, selo, null);
     }
 
     @Test

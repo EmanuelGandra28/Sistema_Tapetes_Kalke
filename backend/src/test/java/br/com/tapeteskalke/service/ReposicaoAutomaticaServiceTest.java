@@ -66,7 +66,7 @@ class ReposicaoAutomaticaServiceTest {
 
     @Test
     void naoDuplicaQuandoJaExisteOrdemAberta() {
-        when(ordens.existsByProdutoAcabadoIdAndStatus("t1", "ABERTA")).thenReturn(true);
+        when(ordens.existeReposicaoAberta("t1")).thenReturn(true);
         assertTrue(service.criarSeNecessario("t1").isEmpty());
         verify(ordens, never()).save(any(OrdemProducao.class));
     }

@@ -63,7 +63,7 @@ public class ReposicaoAutomaticaService {
         Produto p = produtos.locked(produtoId);
         if (!p.isAtivo() || !p.isPodeSerVendido()) return Optional.empty();
         if (p.getEstoqueComercial().compareTo(p.getEstoqueMinimoComercial()) > 0) return Optional.empty();
-        if (ordens.existsByProdutoAcabadoIdAndStatus(p.getId(), "ABERTA")) return Optional.empty();
+        if (ordens.existeReposicaoAberta(p.getId())) return Optional.empty();
         var ficha = fichas.fichaDe(p.getId());
         if (ficha.isEmpty()) {
             log.warn("Produto {} ({}) está com estoque baixo, mas não tem ficha técnica: ordem automática não criada", p.getNome(), p.getId());

@@ -15,7 +15,7 @@ public final class ClienteDtos {
                                  BigDecimal desconto, BigDecimal total, java.util.List<HistoricoItem> itens) {
     }
 
-    public record HistoricoItem(String produto, BigDecimal quantidade, BigDecimal precoUnitario, BigDecimal subtotal) {
+    public record HistoricoItem(String produto, BigDecimal quantidade, BigDecimal precoUnitario, BigDecimal subtotal, String medidas) {
     }
 
     private ClienteDtos() {

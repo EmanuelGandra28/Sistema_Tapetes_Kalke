@@ -81,9 +81,9 @@ public class ExportacaoController {
                 new Coluna("Pagamento", TEXTO), new Coluna("Subtotal", MOEDA), new Coluna("Desconto", MOEDA), new Coluna("Total", MOEDA), new Coluna("Situação", TEXTO)),
                 lista.stream().map(v -> linha(v.getNumeroVenda(), v.getDataVenda(), v.getCliente().getNome(), v.getVendedor() == null ? null : v.getVendedor().getNome(),
                         v.getFormaPagamento(), v.getSubtotal(), v.getDesconto(), v.getTotalVenda(), v.getStatus())).toList());
-        var itens = new Aba("Itens", List.of(new Coluna("Venda", NUMERO), new Coluna("Data", DATA), new Coluna("Produto", TEXTO), new Coluna("Quantidade", NUMERO),
+        var itens = new Aba("Itens", List.of(new Coluna("Venda", NUMERO), new Coluna("Data", DATA), new Coluna("Produto", TEXTO), new Coluna("Medidas (sob medida)", TEXTO), new Coluna("Quantidade", NUMERO),
                 new Coluna("Preço unitário", MOEDA), new Coluna("Subtotal", MOEDA), new Coluna("Situação", TEXTO)),
-                lista.stream().flatMap(v -> v.getItens().stream().map(i -> linha(v.getNumeroVenda(), v.getDataVenda(), i.getProdutoNomeSnapshot(), i.getQuantidade(),
+                lista.stream().flatMap(v -> v.getItens().stream().map(i -> linha(v.getNumeroVenda(), v.getDataVenda(), i.getProdutoNomeSnapshot(), br.com.tapeteskalke.service.SobMedida.descrever(i.getLarguraM(), i.getComprimentoM(), i.getAreaM2(), i.getPrecoM2()), i.getQuantidade(),
                         i.getPrecoUnitario(), i.getSubtotal(), v.getStatus()))).toList());
         return excel.exportar("vendas", cabecalho, itens);
     }

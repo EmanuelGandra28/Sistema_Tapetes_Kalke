@@ -62,3 +62,10 @@ describe('situacaoSite', () => {
     expect(situacaoSite({ ...tapete, portfolioModo: 'GALERIA', precoVenda: 0, portfolioLinha: '' }, true).avisos).toEqual([]);
   });
 });
+
+describe('preço por m²', () => {
+  it('vazio vira null e preenchido vira número', () => {
+    expect(produtoParaPayload({ ...produtoDefaults, precoM2: '' }).precoM2).toBeNull();
+    expect(produtoParaPayload({ ...produtoDefaults, precoM2: '80.5' }).precoM2).toBe(80.5);
+  });
+});

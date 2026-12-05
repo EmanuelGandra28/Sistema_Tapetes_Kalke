@@ -103,6 +103,7 @@ export default function Produtos() {
         <label>Código de barras<input {...form.register('codigoBarras')} /></label>
         <label>Preço de venda<input required type="number" min="0" step="0.01" {...form.register('precoVenda')} /></label>
         <label>Preço de custo<input type="number" min="0" step="0.01" {...form.register('precoCusto')} /></label>
+        <label>Preço por m² (sob medida, opcional)<input type="number" min="0.01" step="0.01" placeholder="Ex.: 80,00" {...form.register('precoM2')} /><small className="hint">Preencha se o tapete também é feito sob medida: na venda, informa-se largura × comprimento.</small></label>
         <label>Estoque mínimo comercial <Dica texto={DICAS.estoqueMinimo} /><input type="number" min="0" step="0.001" {...form.register('estoqueMinimoComercial')} /></label>
         <label>Estoque mínimo produção <Dica texto={DICAS.estoqueMinimo} /><input type="number" min="0" step="0.001" {...form.register('estoqueMinimoProducao')} /></label>
         <label className="full">Fornecedor principal<select {...form.register('fornecedorPrincipalId')}><option value="">Nenhum</option>{(fornecedores.data?.data ?? []).map((f) => <option key={f.id} value={f.id}>{f.nomeEmpresa}</option>)}</select></label>

@@ -339,3 +339,9 @@ tr.linha-marcada td { background:var(--primary-soft); }
 .situacao-site.nao-aparece { border-left-color:var(--warning); background:var(--warning-soft); }
 .situacao-site ul { margin:.4rem 0 .2rem; padding-left:1.2rem; line-height:1.45; }
 .situacao-site small { display:block; color:var(--label); }
+
+/* Vendas: itens da venda no histórico */
+.linha-detalhe td { background:var(--surface-alt); }
+.itens-venda { list-style:none; margin:0; padding:0; display:grid; gap:.35rem; }
+.itens-venda li { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.itens-venda small, .history-list small { color:var(--text-muted); }

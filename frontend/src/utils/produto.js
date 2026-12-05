@@ -1,7 +1,7 @@
 // Valores iniciais e conversões do formulário de produto (inclui os campos do portfólio/site).
 export const produtoDefaults = {
   nome: '', tipo: 'TAPETE', categoria: '', cor: '', tamanho: '', unidadeMedida: 'UNIDADE', podeSerVendido: true, podeSerMateriaPrima: false,
-  estoqueMinimoComercial: 1, estoqueMinimoProducao: 1, precoCusto: 0, precoVenda: 0, codigoBarras: '', fornecedorPrincipalId: '', observacoes: '', ativo: true,
+  estoqueMinimoComercial: 1, estoqueMinimoProducao: 1, precoCusto: 0, precoVenda: 0, precoM2: '', codigoBarras: '', fornecedorPrincipalId: '', observacoes: '', ativo: true,
   portfolioModo: 'NENHUM', portfolioLinha: '', portfolioDescricao: '', portfolioOrdem: 0, portfolioSelo: '',
 };
 
@@ -16,6 +16,7 @@ export const produtoParaPayload = (d) => ({
   estoqueMinimoProducao: Number(d.estoqueMinimoProducao),
   precoCusto: Number(d.precoCusto),
   precoVenda: Number(d.precoVenda),
+  precoM2: String(d.precoM2 ?? '').trim() === '' ? null : Number(d.precoM2),
   portfolioOrdem: Number(d.portfolioOrdem) || 0,
   portfolioLinha: nuloSeVazio(d.portfolioLinha),
   portfolioDescricao: nuloSeVazio(d.portfolioDescricao),
