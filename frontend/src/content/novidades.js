@@ -1,5 +1,5 @@
 // Novidades de cada atualização, da mais nova para a mais antiga. Ao publicar uma atualização, acrescente uma versão NO TOPO desta lista
-// (e atualize o NOVIDADES_DO_SISTEMA.md): no primeiro login depois dela, cada pessoa vê o que mudou. `id` forma a marca "novidades:<id>" na conta do usuário.
+// (e atualize o privado/NOVIDADES_DO_SISTEMA.md, que fica só no computador): no primeiro login depois dela, cada pessoa vê o que mudou. `id` forma a marca "novidades:<id>" na conta do usuário.
 // Um item com `pagina` ou `acao` só aparece para quem tem essa permissão (ninguém vê novidade de uma tela que não pode abrir).
 export const NOVIDADES = [
   {

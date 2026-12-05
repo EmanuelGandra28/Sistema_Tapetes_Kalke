@@ -29,3 +29,6 @@ tmp/
 
 # Escritorio visual de brainstorming e ledger de execucao
 .superpowers/
+
+# Documentos internos (prompts, planejamentos, briefings, visão geral, novidades): ficam só neste computador
+privado/
