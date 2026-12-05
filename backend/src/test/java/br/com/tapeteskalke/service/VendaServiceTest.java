@@ -31,7 +31,7 @@ class VendaServiceTest {
     private final FuncionarioRepository funcionarios = mock(FuncionarioRepository.class);
     private final ProducaoService producao = mock(ProducaoService.class);
     private final VendaService service = new VendaService(vendas, clientes, produtos, funcionarios, estoque,
-            mock(PermissionService.class), current, numeros, clock, mock(EntregaRepository.class), mock(ClienteRepository.class), mock(CodigoService.class), producao);
+            mock(PermissionService.class), current, numeros, clock, mock(EntregaRepository.class), mock(ClienteRepository.class), mock(CodigoService.class), producao, mock(EnvioService.class));
     private Produto tapete;
 
     @BeforeEach

@@ -143,6 +143,25 @@ export const AJUDA = {
     ],
     exemplos: [], duvidas: [{ p: 'Cancelei a venda. E a entrega?', r: 'A entrega pendente é cancelada junto. Se já estiver em rota, o cancelamento da venda é bloqueado.' }]
   },
+  envios: {
+    rota: '/envios', pagina: 'envios', titulo: 'Envios (rastreio)',
+    resumo: 'Tapetes enviados pelos Correios ou por outra transportadora. O sistema não consulta os Correios sozinho: a loja registra o código, a postagem e cada movimentação.',
+    passos: [
+      { alvo: 'envios-novo', texto: 'Clique em "Novo envio" (ou em "Enviar" na linha da venda, em Vendas), escolha a venda e, se já tiver, o código de rastreio e a data de postagem.', acao: 'envios_criar' },
+      { alvo: 'envios-abas', texto: '"Em andamento" mostra primeiro o que está parado há mais tempo. "Concluídos" guarda os entregues, devolvidos e cancelados.' },
+      { texto: 'Em "Detalhes", use "Abrir nos Correios": a página oficial abre com o código preenchido. Confira as movimentações por lá.' },
+      { texto: 'Ainda em "Detalhes", registre cada movimentação nova: a situação (Em trânsito, Saiu para entrega, Entregue...), a data e hora e o local.', acao: 'envios_atualizar' },
+      { texto: '"Copiar link de rastreio" ou "Enviar link pelo WhatsApp" manda ao cliente uma página só dele, que mostra o primeiro nome, a cidade e as movimentações.' }
+    ],
+    exemplos: ['Postou hoje o pedido 15 com o código AA123456785BR: em Vendas, clique em "Enviar" na venda 15, digite o código e a data de hoje. O envio já fica como "Postado". Depois copie o link e mande para a cliente.'],
+    duvidas: [
+      { p: 'Por que o sistema não atualiza sozinho?', r: 'A página dos Correios tem uma verificação contra robôs, e a consulta automática exige contrato com os Correios. Por isso, nesta fase, as movimentações são registradas à mão.' },
+      { p: 'O código foi recusado.', r: 'O código dos Correios tem 13 caracteres (2 letras, 9 números e 2 letras, como AA123456785BR) e o 11º caractere é um dígito de conferência. Um número trocado é detectado na hora.' },
+      { p: 'O cliente vê meus dados?', r: 'Não. A página do cliente mostra só o primeiro nome, a cidade, o número do pedido e as movimentações. Telefone, endereço, valores e observações ficam só no sistema.' },
+      { p: 'Mandei o link para a pessoa errada.', r: 'Use "Gerar link novo": o link antigo deixa de abrir. O link também deixa de abrir 30 dias depois da entrega e quando o envio é cancelado.' },
+      { p: 'Cancelei a venda. E o envio?', r: 'Envio ainda não postado é cancelado junto. Se já estiver a caminho, o cancelamento da venda é bloqueado até você cancelar ou concluir o envio.' }
+    ]
+  },
   despesas: {
     rota: '/despesas', pagina: 'despesas', titulo: 'Despesas',
     resumo: 'Salários, fretes, manutenção e outros gastos. Entram nas linhas de despesa dos relatórios.',

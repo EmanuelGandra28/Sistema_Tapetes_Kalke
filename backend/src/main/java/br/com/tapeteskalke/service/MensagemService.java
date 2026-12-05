@@ -108,6 +108,13 @@ public class MensagemService {
         return m.isAtivo() ? Optional.of(montar(d, m.getTexto(), dados)) : Optional.empty();
     }
 
+    /** Texto de um modelo usado em botão de WhatsApp (wa.me) aberto à mão por um funcionário; vazio se o gatilho estiver desativado. */
+    @Transactional
+    public Optional<String> textoAtivo(String chave) {
+        var m = garantir(definicao(chave));
+        return m.isAtivo() ? Optional.of(m.getTexto()) : Optional.empty();
+    }
+
     /** Texto do botão "Chamar no WhatsApp" do cliente (ainda com os campos {nome} e {loja}); vazio se o gatilho estiver desativado. */
     @Transactional
     public Optional<String> textoBotaoCliente() {

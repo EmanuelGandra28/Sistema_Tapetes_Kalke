@@ -31,6 +31,17 @@ public class MensagemController {
         return ApiResponse.ok(new BotaoResponse(service.textoBotaoCliente().orElse(null)));
     }
 
+    // Textos dos botões de WhatsApp (wa.me) de outras telas: cada modelo só para quem abre a tela onde o botão fica.
+    private static final java.util.Map<String, String> BOTOES = java.util.Map.of("ENVIO_ENCOMENDA", "envios");
+
+    @GetMapping("/botao/{chave}")
+    public ApiResponse<BotaoResponse> botao(@PathVariable String chave) {
+        var pagina = BOTOES.get(chave);
+        if (pagina == null) throw new br.com.tapeteskalke.exception.ResourceNotFoundException("Mensagem", chave);
+        permissions.page(pagina);
+        return ApiResponse.ok(new BotaoResponse(service.textoAtivo(chave).orElse(null)));
+    }
+
     @GetMapping
     public ApiResponse<?> listar() {
         permissions.action("mensagens_gerenciar");

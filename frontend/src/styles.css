@@ -345,3 +345,25 @@ tr.linha-marcada td { background:var(--primary-soft); }
 .itens-venda { list-style:none; margin:0; padding:0; display:grid; gap:.35rem; }
 .itens-venda li { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
 .itens-venda small, .history-list small { color:var(--text-muted); }
+
+/* Envios (rastreio manual) e página pública do rastreio */
+.envio-detalhe { display:grid; gap:14px; }
+.dados-envio { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px 18px; margin:0; }
+.dados-envio dt { color:var(--text-muted); font-size:.82rem; }
+.dados-envio dd { margin:2px 0 0; }
+.dados-envio small { color:var(--text-muted); }
+.acoes-envio { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.movimentacao { border:1px solid var(--border); border-radius:10px; padding:12px; background:var(--surface-alt); }
+.movimentacao h3, .envio-detalhe h3 { margin:0; font-size:1rem; }
+.linha-tempo { list-style:none; margin:0; padding:0 0 0 14px; border-left:2px solid var(--border); display:grid; gap:12px; }
+.linha-tempo li { position:relative; display:grid; gap:2px; }
+.linha-tempo li::before { content:''; position:absolute; left:-21px; top:5px; width:12px; height:12px; border-radius:50%; background:var(--primary); }
+.linha-tempo li:not(:first-child)::before { background:var(--border); }
+.linha-tempo time { color:var(--text-muted); font-size:.82rem; }
+.linha-tempo small { display:block; color:var(--text-muted); }
+.rastreio-publico { max-width:640px; margin:0 auto; padding:24px 16px 40px; display:grid; gap:16px; }
+.rastreio-publico > header { display:flex; justify-content:center; }
+.rastreio-publico h1 { margin:0 0 4px; font-size:1.4rem; }
+.rastreio-publico h2 { font-size:1.05rem; margin:18px 0 10px; }
+.rastreio-publico .situacao-atual .badge { font-size:1rem; padding:6px 12px; }
+.rastreio-publico > footer { text-align:center; }

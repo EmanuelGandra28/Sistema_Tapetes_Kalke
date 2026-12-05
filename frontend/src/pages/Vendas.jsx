@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, createKey } from '../services/api';
 import { ask, useCodigos } from '../services/codigos';
@@ -99,7 +100,7 @@ export default function Vendas() {
       {cancel.isError && <p className="error">{cancel.error.message}</p>}
       {sales.isPending ? <Loading /> : sales.isError ? <Failure error={sales.error} /> : sales.data.data.content.length ? <div className="table-wrap"><table><thead><tr><th>Número</th><th>Cliente</th><th>Data</th><th>Desconto</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>
         {sales.data.data.content.map((s) => <Fragment key={s.id}><tr><td>#{s.numeroVenda}</td><td>{s.cliente}</td><td>{date(s.dataVenda)}</td><td>{money(s.desconto)}</td><td>{money(s.total)}</td><td><span className={`badge ${s.status === 'CANCELADA' ? 'inativo' : ''}`}>{s.status}</span></td>
-          <td className="row-actions"><button className="link" aria-expanded={detalhe === s.id} onClick={() => setDetalhe(detalhe === s.id ? null : s.id)}>{detalhe === s.id ? 'Fechar itens' : 'Itens'}</button>{s.status === 'FINALIZADA' && s.formaPagamento === 'PIX' && <button className="link" onClick={() => setPix(s)}>QR PIX</button>}{canAction('vendas_cancelar') && s.status === 'FINALIZADA' && <button className="link danger" onClick={() => cancelar(s)} disabled={cancel.isPending}>Cancelar venda</button>}</td></tr>
+          <td className="row-actions"><button className="link" aria-expanded={detalhe === s.id} onClick={() => setDetalhe(detalhe === s.id ? null : s.id)}>{detalhe === s.id ? 'Fechar itens' : 'Itens'}</button>{s.status === 'FINALIZADA' && s.formaPagamento === 'PIX' && <button className="link" onClick={() => setPix(s)}>QR PIX</button>}{canAction('envios_criar') && s.status === 'FINALIZADA' && <Link className="link" to={`/envios?venda=${s.id}`}>Enviar</Link>}{canAction('vendas_cancelar') && s.status === 'FINALIZADA' && <button className="link danger" onClick={() => cancelar(s)} disabled={cancel.isPending}>Cancelar venda</button>}</td></tr>
           {detalhe === s.id && <tr className="linha-detalhe"><td colSpan={7}><ItensVenda id={s.id} /></td></tr>}</Fragment>)}
       </tbody></table></div> : <Empty />}
       <Paginacao page={pagina} data={sales.data?.data} onChange={setPagina} />
