@@ -16,7 +16,10 @@ export function AuthProvider({ children }) {
     setAccessToken(token);
     api.get('/auth/me').then((r) => setUser(r.data)).catch(() => endSession()).finally(() => setRestoring(false));
   }, []);
-  const login = async (email, senha) => { setLoading(true); try { const response = await api.post('/auth/login', { email, senha }); setAccessToken(response.data.accessToken); writeToken(response.data.accessToken); setUser(response.data.user); return response.data.user; } finally { setLoading(false); } };
+  const entrar = (data) => { setAccessToken(data.accessToken); writeToken(data.accessToken); setUser(data.user); return data.user; };
+  // Com a verificação em duas etapas ligada, a senha certa devolve só { doisFatores, tokenDoisFatores }: o acesso vem com o código.
+  const login = async (email, senha) => { setLoading(true); try { const response = await api.post('/auth/login', { email, senha }); return response.data.doisFatores ? response.data : { user: entrar(response.data) }; } finally { setLoading(false); } };
+  const loginCodigo = async (token, codigo) => { setLoading(true); try { const response = await api.post('/auth/login/2fa', { token, codigo }); return entrar(response.data); } finally { setLoading(false); } };
   const logout = async () => { try { await api.post('/auth/logout'); } catch { /* logout local ainda deve ocorrer */ } endSession(); };
   // O tema é de cada usuário (salvo na conta); ao entrar, a tela assume o tema dele.
   useEffect(() => { if (user?.tema) aplicarTema(user.tema); }, [user?.tema]);
@@ -25,6 +28,6 @@ export function AuthProvider({ children }) {
     aplicarTema(tema); setUser((u) => (u ? { ...u, tema } : u));
     try { await api.put('/auth/tema', { tema }); } catch (e) { aplicarTema(anterior); setUser((u) => (u ? { ...u, tema: anterior } : u)); throw e; }
   };
-  return <AuthContext.Provider value={{ user, loading, restoring, login, logout, endSession, alterarTema, canPage: (page) => Boolean(user?.pages?.[page]), canAction: (action) => Boolean(user?.actions?.[action]) }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading, restoring, login, loginCodigo, logout, endSession, alterarTema, canPage: (page) => Boolean(user?.pages?.[page]), canAction: (action) => Boolean(user?.actions?.[action]) }}>{children}</AuthContext.Provider>;
 }
 export const useAuth = () => useContext(AuthContext);

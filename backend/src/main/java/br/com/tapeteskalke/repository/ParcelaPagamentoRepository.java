@@ -14,4 +14,6 @@ public interface ParcelaPagamentoRepository extends JpaRepository<ParcelaPagamen
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select x from ParcelaPagamento x join fetch x.parcela where x.id=:id")
     Optional<ParcelaPagamento> travado(@Param("id") String id);
+
+    Optional<ParcelaPagamento> findByIdempotencyKey(String idempotencyKey);
 }

@@ -20,6 +20,7 @@ import {useAuth} from '../contexts/AuthContext';
 import Logo from './Logo';
 import Ajuda from './Ajuda';
 import Novidades from './Novidades';
+import {SinoSeguranca} from './AvisosSeguranca';
 import {CARGO_ROTULO} from '../services/permissoes';
 
 const links = [['dashboard', '/dashboard', 'Dashboard', LayoutDashboard], ['clientes', '/clientes', 'Clientes', Users], ['funcionarios', '/funcionarios', 'Funcionários', Users], ['produtos', '/produtos', 'Estoque', Box], ['vendas', '/vendas', 'Vendas', ShoppingBag], ['compras', '/compras', 'Compras', WalletCards], ['fornecedores', '/fornecedores', 'Fornecedores', Users], ['producao', '/ordens-producao', 'Produção', Factory], ['entregas', '/entregas', 'Entregas', Truck], ['envios', '/envios', 'Envios', PackageSearch], ['contas_receber', '/contas-receber', 'Contas a receber', HandCoins], ['despesas', '/despesas', 'Despesas', Receipt],['reativacao', '/reativacao', 'Reativação', MessageCircle], ['relatorios', '/relatorios', 'Relatórios', BarChart3], ['configuracoes', '/configuracoes', 'Configurações', Settings]];
@@ -40,7 +41,7 @@ export default function Layout({children}) {
             </div>
         </aside>
         <div className="content">
-            <header className="topbar"><span><ClipboardList size={18}/> Gestão operacional</span><Novidades/></header>
+            <header className="topbar"><span><ClipboardList size={18}/> Gestão operacional</span><span className="topbar-acoes"><SinoSeguranca/><Novidades/></span></header>
             <main>{children}</main>
             <Ajuda/>
         </div>

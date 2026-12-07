@@ -12,7 +12,9 @@ import org.springframework.stereotype.Service;
  private final ConcurrentHashMap<String,Attempts> attempts=new ConcurrentHashMap<>(); private final Clock clock;
  public LoginAttemptService(Clock clock){this.clock=clock;}
  public void checkAllowed(String email,String ip){var a=attempts.get(key(email,ip));if(a==null)return;if(expired(a)){attempts.remove(key(email,ip));return;}if(a.failures()>=MAX_FAILURES){long minutes=Math.max(1,Duration.between(Instant.now(clock),a.firstFailure().plus(WINDOW)).toMinutes());throw new BusinessException("LOGIN_BLOQUEADO","Muitas tentativas inválidas. Tente novamente em "+minutes+" minuto(s)",HttpStatus.TOO_MANY_REQUESTS);}}
- public void failed(String email,String ip){attempts.compute(key(email,ip),(k,a)->a==null||expired(a)?new Attempts(1,Instant.now(clock)):new Attempts(a.failures()+1,a.firstFailure()));}
+ /** Registra a falha e devolve quantas já houve na janela (o 5º erro bloqueia e vira aviso de segurança). */
+ public int failed(String email,String ip){return attempts.compute(key(email,ip),(k,a)->a==null||expired(a)?new Attempts(1,Instant.now(clock)):new Attempts(a.failures()+1,a.firstFailure())).failures();}
+ public static int maxFailures(){return MAX_FAILURES;}
  public void succeeded(String email,String ip){attempts.remove(key(email,ip));}
  private boolean expired(Attempts a){return Instant.now(clock).isAfter(a.firstFailure().plus(WINDOW));}
  private String key(String email,String ip){return email.trim().toLowerCase()+"|"+ip;}

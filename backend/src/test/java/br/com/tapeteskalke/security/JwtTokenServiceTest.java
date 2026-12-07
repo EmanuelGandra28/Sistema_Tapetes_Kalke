@@ -32,4 +32,34 @@ class JwtTokenServiceTest {
         var token = outro.issue("u1", "a@b.com", "DONO", 0);
         assertThrows(Exception.class, () -> new JwtTokenService(SECRET, 3600).parse(token));
     }
+
+    @Test
+    void algoritmoFixoTokenComOutroAlgoritmoEhRecusado() {
+        var service = new JwtTokenService(SECRET, 3600);
+        assertEquals("HS256", service.algorithm());
+        var chave = io.jsonwebtoken.security.Keys.hmacShaKeyFor(SECRET.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        var hs384 = io.jsonwebtoken.Jwts.builder().subject("u1").claim(JwtTokenService.SESSION_CLAIM, 0).expiration(new java.util.Date(System.currentTimeMillis() + 60_000)).signWith(chave, io.jsonwebtoken.Jwts.SIG.HS384).compact();
+        assertThrows(Exception.class, () -> service.parse(hs384));
+    }
+
+    @Test
+    void segredoLongoUsaHs512() {
+        assertEquals("HS512", new JwtTokenService(SECRET + SECRET, 3600).algorithm());
+    }
+
+    @Test
+    void tokenIntermediarioDaVerificacaoEmDuasEtapasNaoServeComoAcesso() {
+        var service = new JwtTokenService(SECRET, 3600);
+        var intermediario = service.issueTwoFactor("u1", 3);
+        assertThrows(Exception.class, () -> service.parse(intermediario));
+        assertEquals("u1", service.parseTwoFactor(intermediario).getSubject());
+        assertThrows(Exception.class, () -> service.parseTwoFactor(service.issue("u1", "a@b.com", "DONO", 3)));
+    }
+
+    @Test
+    void tokenExpiradoEhRecusado() {
+        var service = new JwtTokenService(SECRET, -10);
+        var token = service.issue("u1", "a@b.com", "DONO", 0);
+        assertThrows(io.jsonwebtoken.ExpiredJwtException.class, () -> service.parse(token));
+    }
 }

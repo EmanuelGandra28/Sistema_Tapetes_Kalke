@@ -21,4 +21,7 @@ public class ProdutoImagem extends BaseAuditEntity {
     private boolean principal;
     @Column(nullable = false)
     private int ordem;
+    // Endereço público da foto com marca d'água (catálogo do site). Diferente do id, que abre a foto original.
+    @Column(name = "token_publico", nullable = false, length = 38, updatable = false)
+    private String tokenPublico = java.util.UUID.randomUUID().toString();
 }

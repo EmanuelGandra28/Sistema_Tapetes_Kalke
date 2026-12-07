@@ -165,11 +165,23 @@ public class ContasReceberService {
         return new CrediarioCliente(limite, emAberto, vencido, limite == null ? null : limite.subtract(emAberto).max(BigDecimal.ZERO).setScale(2, RoundingMode.HALF_UP));
     }
 
-    /** Registra um recebimento (inteiro ou parcial). Quando o saldo zera, a parcela fica PAGA. */
+    /**
+     * Registra um recebimento (inteiro ou parcial). Quando o saldo zera, a parcela fica PAGA.
+     * A tela manda uma Idempotency-Key por recebimento: clique duplo ou reenvio depois de queda de internet
+     * devolvem o mesmo resultado sem lançar o valor de novo. A parcela fica travada durante o lançamento.
+     */
     @Transactional
-    public ParcelaResponse receber(String parcelaId, ReceberRequest r) {
+    public ParcelaResponse receber(String parcelaId, ReceberRequest r, String chave) {
         permissions.action("contas_receber_receber");
+        if (chave == null || chave.isBlank() || chave.length() > 80)
+            throw new BusinessException("IDEMPOTENCY_KEY_OBRIGATORIA", "Informe Idempotency-Key", HttpStatus.BAD_REQUEST);
         var p = parcelas.travada(parcelaId).orElseThrow(() -> new ResourceNotFoundException("Parcela", parcelaId));
+        var anterior = pagamentos.findByIdempotencyKey(chave);
+        if (anterior.isPresent()) {
+            if (!parcelaId.equals(anterior.get().getParcela().getId()))
+                throw new BusinessException("IDEMPOTENCY_KEY_EM_USO", "Idempotency-Key já usada em outro recebimento", HttpStatus.CONFLICT);
+            return response(p);
+        }
         if (!"ABERTA".equals(p.getStatus()))
             throw new BusinessException("PARCELA_NAO_ABERTA", "PAGA".equals(p.getStatus()) ? "Esta parcela já está paga" : "Esta parcela foi cancelada junto com a venda", HttpStatus.CONFLICT);
         var valor = r.valor().setScale(2, RoundingMode.UNNECESSARY);
@@ -186,6 +198,7 @@ public class ContasReceberService {
         x.setFormaRecebimento(r.formaRecebimento());
         x.setDataPagamento(data);
         x.setObservacoes(texto(r.observacoes()).isEmpty() ? null : r.observacoes().trim());
+        x.setIdempotencyKey(chave);
         x.setCreatedBy(usuario());
         x.setUpdatedBy(usuario());
         pagamentos.save(x);

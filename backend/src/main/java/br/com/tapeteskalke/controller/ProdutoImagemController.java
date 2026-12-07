@@ -62,6 +62,6 @@ public class ProdutoImagemController {
         var i = service.conteudo(imagemId);
         return ResponseEntity.ok().contentType(MediaType.parseMediaType(i.getContentType()))
                 .cacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePublic().immutable())
-                .header("X-Content-Type-Options", "nosniff").body(i.getDados());
+                .body(i.getDados());
     }
 }

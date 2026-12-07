@@ -3,6 +3,15 @@
 // Um item com `pagina` ou `acao` só aparece para quem tem essa permissão (ninguém vê novidade de uma tela que não pode abrir).
 export const NOVIDADES = [
   {
+    id: '2026.12.07', data: '2026-12-07', titulo: 'Mais segurança: verificação em duas etapas e avisos de acesso',
+    itens: [
+      { titulo: 'Verificação em duas etapas', texto: 'Em Configurações, ligue a "Verificação em duas etapas": além da senha, o login pede o código de 6 números do app autenticador do celular (Google Authenticator ou Microsoft Authenticator). Guarde os códigos de recuperação para o caso de perder o celular. Recomendado para o Dono e o Administrador.', rota: '/configuracoes' },
+      { titulo: 'Avisos de segurança', texto: 'O sininho no alto da tela e um quadro no Dashboard avisam de senha errada repetida, código errado, entrada de aparelho ou rede novos e mudanças de senha. Confira e clique em "Fui eu / ok".', acao: 'configuracoes_editar', rota: '/dashboard' },
+      { titulo: 'Recebimento sem lançamento em dobro', texto: 'Clicar duas vezes em "Receber" ou reenviar depois de uma queda de internet não lança mais o mesmo valor duas vezes na parcela.', pagina: 'contas_receber', rota: '/contas-receber' },
+      { titulo: 'Fotos do site com marca d’água', texto: 'As fotos dos tapetes no site da loja passam a sair com a marca "Tapetes Kalke" discreta no canto, e o rodapé do site avisa que designs e fotos são protegidos. As fotos guardadas no sistema continuam originais.', acao: 'produtos_editar', rota: '/produtos' }
+    ]
+  },
+  {
     id: '2026.12.05', data: '2026-12-05', titulo: 'Sob medida, crediário, rastreio de envios, gerar compra e mais',
     itens: [
       { titulo: 'Tapete sob medida com preço por m²', texto: 'Cadastre o "Preço por m²" no produto. Na venda, marque "Sob medida", informe largura e comprimento e o sistema calcula o preço. O tapete não sai do estoque: vira uma ordem de produção de encomenda ligada à venda.', acao: 'vendas_criar', rota: '/vendas' },

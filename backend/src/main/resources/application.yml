@@ -48,6 +48,10 @@ app:
   jwt:
     secret: ${JWT_SECRET:}
     expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+  # Chave que cifra o segredo da verificação em duas etapas no banco (32+ caracteres aleatórios). Sem ela, a
+  # verificação em duas etapas fica indisponível. Não troque depois que alguém ligar a 2FA (o segredo deixa de abrir).
+  totp:
+    encryption-key: ${TOTP_ENCRYPTION_KEY:}
   bootstrap-admin:
     email: ${BOOTSTRAP_ADMIN_EMAIL:admin@tapeteskalke.local}
     password: ${BOOTSTRAP_ADMIN_PASSWORD:CHANGE_ME_AT_FIRST_START}

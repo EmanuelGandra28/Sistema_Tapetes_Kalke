@@ -21,6 +21,11 @@ services:
       # Gerado pelo próprio Render: valor aleatório e secreto.
       - key: JWT_SECRET
         generateValue: true
+      # Chave que cifra o segredo da verificação em duas etapas. Gerada pelo Render; nunca troque depois de usada.
+      - key: TOTP_ENCRYPTION_KEY
+        generateValue: true
+      - key: API_DOCS_ENABLED
+        value: "false"
       - key: JWT_EXPIRATION_SECONDS
         value: "3600"
       # Endereço do site no GitHub Pages (somente a origem, sem o caminho).

@@ -173,6 +173,12 @@ class VendaServiceTest {
         verify(estoque, never()).change(any(), eq("COMERCIAL"), any(), eq("ESTORNO_VENDA"), any(), any(), any());
         verify(producao).cancelarEncomendasDaVenda(eq(v), any());
         assertEquals("CANCELADA", v.getStatus());
+        // A linha da venda é travada antes de ler o status; cancelar de novo é recusado (sem estorno em dobro).
+        var ordem = inOrder(vendas);
+        ordem.verify(vendas).travar("v9");
+        ordem.verify(vendas).detail("v9");
+        assertEquals("VENDA_NAO_CANCELAVEL", assertThrows(BusinessException.class, () -> service.cancel("v9", new br.com.tapeteskalke.dto.OperacaoDtos.CancelarRequest("de novo"))).code());
+        verify(producao, times(1)).cancelarEncomendasDaVenda(eq(v), any());
     }
 
     @Test

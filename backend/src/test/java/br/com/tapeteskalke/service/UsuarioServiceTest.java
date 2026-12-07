@@ -20,7 +20,7 @@ class UsuarioServiceTest {
     private final CargoRepository cargos = mock(CargoRepository.class);
     private final CurrentRole role = mock(CurrentRole.class);
     private final AuditService audit = mock(AuditService.class);
-    private final UsuarioService service = new UsuarioService(users, cargos, mock(PasswordEncoder.class), audit, role);
+    private final UsuarioService service = new UsuarioService(users, cargos, mock(PasswordEncoder.class), audit, role, mock(EventoSegurancaService.class));
     private Usuario dono;
 
     private static Cargo cargo(String codigo) {

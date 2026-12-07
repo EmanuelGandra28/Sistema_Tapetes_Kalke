@@ -36,7 +36,7 @@ Não é preciso rodar nenhum SQL no Supabase: a API cria todas as tabelas ao ini
    - `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`: os dados do Supabase.
    - `BOOTSTRAP_ADMIN_EMAIL` e `BOOTSTRAP_ADMIN_PASSWORD`: o e-mail e a senha do primeiro usuário (cargo ADMINISTRADOR, com os mesmos poderes do DONO). Use uma senha nova, que você não use em outros lugares.
 
-   O `JWT_SECRET` é gerado automaticamente pelo Render.
+   O `JWT_SECRET` e a `TOTP_ENCRYPTION_KEY` (chave que cifra o segredo da verificação em duas etapas) são gerados automaticamente pelo Render. Se o serviço foi criado à mão (sem o Blueprint), crie `TOTP_ENCRYPTION_KEY` em **Environment** com 32+ caracteres aleatórios (`openssl rand -base64 32`) e **não troque depois** que alguém ligar a verificação em duas etapas. `API_DOCS_ENABLED` fica `false` (Swagger desligado e rotas dele fechadas em produção).
 4. Aguarde o primeiro deploy (alguns minutos). O endereço fica parecido com `https://tapetes-kalke-api.onrender.com`; abra `.../actuator/health` e confira se aparece `{"status":"UP"}`.
 
 O `backend/Dockerfile` é só a receita que o Render usa para montar a API. Você não precisa instalar nem usar Docker.
@@ -80,6 +80,18 @@ A cada push, o GitHub roda os testes do backend e o lint e build das telas (**Ac
 - **Crediário e Contas a receber** (migration `V26__crediario_contas_receber.sql`, tabelas `parcela` e `parcela_pagamento`, forma de pagamento `CREDIARIO`, `cliente.limite_credito`): parcelas mensais geradas com a venda (centavos na 1ª), recebimento inteiro ou parcial, estorno com motivo (não apaga), cancelamento da venda cancela as parcelas em aberto, aviso no Dashboard, Excel (`/api/v1/contas-receber/exportar`) e lembrete `wa.me` (texto "Lembrete de parcela" em Mensagens). Permissões `contas_receber`, `contas_receber_receber`, `contas_receber_estornar` e `crediario_exceder_limite` (por padrão só o dono). Sem juros nem multa.
 
 As migrations V24, V25 e V26 rodam sozinhas no Supabase no próximo deploy da API.
+
+## Atualização de 07/12/2026 (segurança)
+
+- **Verificação em duas etapas (TOTP)** opcional por usuário, recomendada ao Dono/Administrador: Configurações mostra QR code + chave, confirma com código e gera 10 códigos de recuperação (só o hash bcrypt fica no banco). Login com 2FA devolve um token intermediário de 5 minutos (`POST /api/v1/auth/login/2fa`), que não serve como acesso. Desligar ou gerar novos códigos exige senha + código; o Dono/Administrador pode desligar a de outro usuário (`POST /api/v1/usuarios/{id}/2fa/desativar`). Segredo TOTP cifrado com AES-256-GCM (variável `TOTP_ENCRYPTION_KEY`); o mesmo código não vale duas vezes; 5 erros bloqueiam por 15 minutos.
+- **Avisos de segurança** (`evento_seguranca`): login bloqueado, código 2FA errado repetido, entrada de IP + navegador nunca vistos (`usuario_acesso_conhecido`), senha alterada/redefinida, 2FA ligada/desligada, código de recuperação usado. Sininho e aviso no Dashboard para Dono/Administrador, com "Fui eu / ok" (`/api/v1/seguranca/eventos`).
+- **Login**: mesma mensagem e mesmo tempo (bcrypt contra hash falso) para e-mail inexistente, inativo ou senha errada; limite de tentativas pelo IP real (último valor do `X-Forwarded-For` do Render). JWT com algoritmo fixo (HS512 com segredo de 64+ bytes, senão HS256) conferido em cada token.
+- **Sem lançamento em dobro**: recebimento de parcela exige `Idempotency-Key` (reenvio devolve o mesmo resultado); cancelamento de venda/compra/ordem e finalização de ordem travam a linha (`SELECT ... FOR UPDATE`) antes de conferir o status.
+- **Fotos públicas com marca d'água**: o catálogo público expõe só um token por foto (`produto_imagem.token_publico`) e `GET /api/v1/publico/fotos/{token}` entrega um JPG com "Tapetes Kalke" no canto (só de tapetes no site); a original continua só em `/api/v1/imagens/{id}`. O site portfólio passou a baixar desta rota (publique a API antes do site).
+- **Cabeçalhos**: API com HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy` e CSP; Swagger só abre com `API_DOCS_ENABLED=true`. Telas com `<meta>` Content-Security-Policy (só o próprio site e a origem de `VITE_API_URL`, sem `unsafe-eval`) e `referrer` `strict-origin-when-cross-origin`; build sem `.map`.
+- **Dependências**: Spring Boot 3.5.16, springdoc 2.8.17, jjwt 0.12.7, POI 5.5.1, TwelveMonkeys imageio-webp; front com react-router 7.18.7, vite 6.4.6, axios 1.22, vitest 5 e sem `zod`/`/resolvers` (não usados). `.github/dependabot.yml` abre pedidos de atualização semanais (Maven, npm e GitHub Actions).
+
+A migration `V27__seguranca_2fa_eventos.sql` roda sozinha no Supabase no próximo deploy.
 
 ## Documentos internos
 

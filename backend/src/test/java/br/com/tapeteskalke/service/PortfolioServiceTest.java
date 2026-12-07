@@ -68,7 +68,7 @@ class PortfolioServiceTest {
     @Test
     void incluiAsFotosDoProduto() {
         when(repo.portfolio()).thenReturn(List.of(produto("a", "VENDA", "TAPETE", true, "10.00")));
-        when(imagens.listar("a")).thenReturn(List.of(new ImagemResponse("f1", true, 0), new ImagemResponse("f2", false, 1)));
+        when(imagens.listarPublicas("a")).thenReturn(List.of(new ImagemResponse("f1", true, 0), new ImagemResponse("f2", false, 1)));
         var fotos = service.catalogo().produtos().get(0).fotos();
         assertEquals(List.of("f1", "f2"), fotos.stream().map(ImagemResponse::id).toList());
     }

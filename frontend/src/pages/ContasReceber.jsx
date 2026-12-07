@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { api } from '../services/api';
+import { api, createKey } from '../services/api';
 import { useCodigos } from '../services/codigos';
 import { Loading, Failure, Empty } from '../components/State';
 import Modal from '../components/Modal';
@@ -24,7 +24,9 @@ function Receber({ parcela, onClose, onFeito }) {
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const valor = Number(form.valor);
   const erro = !(valor > 0) ? 'Informe o valor recebido.' : Math.round(valor * 100) > Math.round(Number(parcela.saldo) * 100) ? `O valor passa do que falta (${money(parcela.saldo)}).` : null;
-  const save = useMutation({ mutationFn: () => api.post(`/contas-receber/${parcela.id}/receber`, { ...form, valor, observacoes: form.observacoes.trim() || null }), onSuccess: () => { onFeito(); onClose(); } });
+  // Uma chave por recebimento: clique duplo ou reenvio depois de queda de internet não lançam o valor duas vezes.
+  const [chave] = useState(createKey);
+  const save = useMutation({ mutationFn: () => api.post(`/contas-receber/${parcela.id}/receber`, { ...form, valor, observacoes: form.observacoes.trim() || null }, { headers: { 'Idempotency-Key': chave } }), onSuccess: () => { onFeito(); onClose(); } });
   return <Modal title={`Receber parcela ${parcela.numero}/${parcela.totalParcelas} · ${parcela.cliente}`} onClose={onClose}>
     <form className="form-grid" onSubmit={(e) => { e.preventDefault(); if (!erro) save.mutate(); }}>
       <p className="full hint">Venda #{parcela.numeroVenda} · vence {date(parcela.vencimento)} · valor {money(parcela.valor)}{Number(parcela.valorPago) > 0 ? ` · já pago ${money(parcela.valorPago)}` : ''} · <strong>falta {money(parcela.saldo)}</strong></p>

@@ -10,6 +10,7 @@ import AlertaProducaoConfig from '../components/AlertaProducaoConfig';
 
 import {CARGOS_USUARIO} from '../services/codigos';
 import {TEMAS} from '../utils/tema';
+import DoisFatores from '../components/DoisFatores';
 
 const novoUsuario = {nome: '', email: '', senha: '', cargo: 'VENDEDOR'};
 // O DONO não pode perder acesso às configurações (o servidor também bloqueia).
@@ -104,6 +105,11 @@ function Usuarios() {
     const update = useMutation({mutationFn: (u) => api.put(`/usuarios/${u.id}`, {nome: u.nome, cargo: u.cargo, ativo: u.ativo}), onSuccess: refresh});
     const reset = useMutation({mutationFn: ({id, senha}) => api.put(`/usuarios/${id}/senha`, {senha})});
     const remove = useMutation({mutationFn: (id) => api.delete(`/usuarios/${id}`), onSuccess: refresh});
+    // Quem perdeu o celular e os códigos de recuperação: o Dono/Administrador desliga a verificação em duas etapas da pessoa.
+    const desligar2fa = useMutation({mutationFn: (id) => api.post(`/usuarios/${id}/2fa/desativar`), onSuccess: refresh});
+    const pedirDesligar2fa = (u) => {
+        if (window.confirm(`Desligar a verificação em duas etapas de ${u.nome}?\n\nUse só se a pessoa perdeu o celular e os códigos de recuperação. Ela volta a entrar só com a senha e pode ligar de novo em Configurações.`)) desligar2fa.mutate(u.id);
+    };
     const {user: eu} = useAuth();
     const resetSenha = (u) => {
         const senha = window.prompt(`Nova senha para ${u.nome} (mínimo 8 caracteres):`);
@@ -114,7 +120,7 @@ function Usuarios() {
         if (window.confirm(`Excluir o usuário "${u.nome}" (${u.email})?\n\nO acesso é apagado de vez e não pode ser desfeito. As vendas e movimentações feitas por ele continuam no histórico.\n\nSe a pessoa pode voltar, prefira "Desativar".`)) remove.mutate(u.id);
     };
     const opcoes = CARGOS_USUARIO.map((c) => <option key={c} value={c}>{CARGO_ROTULO[c] ?? c}</option>);
-    const error = create.error ?? update.error ?? reset.error ?? remove.error;
+    const error = create.error ?? update.error ?? reset.error ?? remove.error ?? desligar2fa.error;
     return <section className="panel"><h2>Usuários</h2>
         <form className="form-row" onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
             <label>Nome<input required value={form.nome} onChange={(e) => setForm({...form, nome: e.target.value})}/></label>
@@ -127,14 +133,16 @@ function Usuarios() {
         {error && <p className="error">{error.message}</p>}
         {reset.isSuccess && <p>Senha redefinida.</p>}
         {q.isPending ? <Loading/> : q.isError ? <Failure error={q.error}/> : q.data.data.length === 0 ? <Empty/> :
-            <div className="table-wrap"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Cargo</th><th>Status</th><th></th></tr></thead>
+            <div className="table-wrap"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Cargo</th><th>Status</th><th>2 etapas</th><th></th></tr></thead>
                 <tbody>{q.data.data.map((u) => { const souEu = u.id === eu?.id; return <tr key={u.id}>
                     <td>{u.nome}{souEu && <small>(você)</small>}</td><td>{u.email}</td>
                     <td><select value={u.cargo} aria-label={`Cargo de ${u.nome}`} onChange={(e) => update.mutate({...u, cargo: e.target.value})}>{opcoes}</select></td>
                     <td>{u.ativo ? 'Ativo' : 'Inativo'}</td>
+                    <td>{u.doisFatores ? <span className="badge faixa-boa">Ligada</span> : <small className="muted">Desligada</small>}</td>
                     <td className="row-actions">
                         <button type="button" className="secondary" disabled={souEu} title={souEu ? 'Você não pode desativar o seu próprio usuário' : undefined} onClick={() => update.mutate({...u, ativo: !u.ativo})}>{u.ativo ? 'Desativar' : 'Reativar'}</button>
                         <button type="button" className="secondary" onClick={() => resetSenha(u)}>Redefinir senha</button>
+                        {u.doisFatores && !souEu && <button type="button" className="secondary" disabled={desligar2fa.isPending} onClick={() => pedirDesligar2fa(u)}>Desligar 2 etapas</button>}
                         <button type="button" className="danger" disabled={souEu || remove.isPending} title={souEu ? 'Você não pode excluir o seu próprio usuário' : undefined} onClick={() => excluir(u)}>Excluir</button></td>
                 </tr>; })}</tbody></table></div>}
     </section>;
@@ -195,6 +203,7 @@ export default function Configuracoes() {
         {canAction('mensagens_gerenciar') && <Abas abas={[{id: 'geral', rotulo: 'Geral'}, {id: 'mensagens', rotulo: 'Mensagens'}]} ativa={aba} onChange={setAba} ajuda="config-abas"/>}
         {aba === 'mensagens' ? <MensagensConfig/> : <>
         <MinhaSenha/>
+        <DoisFatores/>
         {ehGestor(user?.cargo) && <Usuarios/>}
         <EscolhaTema/>
         <ReverTutoriais/>

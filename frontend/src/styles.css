@@ -381,3 +381,13 @@ td small.texto-perigo { display:block; }
 .linha-estornada td { opacity:.65; text-decoration:line-through; }
 .linha-estornada td:last-child, .linha-estornada td small { text-decoration:none; }
 .crediario-cliente { margin-top:8px; }
+
+/* ---- Segurança: verificação em duas etapas e avisos ---- */
+.sino-contador { position:absolute; top:-6px; right:-6px; min-width:18px; height:18px; padding:0 4px; border-radius:999px; background:var(--danger); color:#fff; font-size:.7rem; line-height:18px; text-align:center; border:2px solid var(--surface); }
+.topbar-acoes { display:flex; align-items:center; gap:.5rem; }
+.aviso-seguranca { border-left:4px solid var(--danger); } .aviso-seguranca h2 { display:flex; align-items:center; gap:.4rem; }
+.dois-fatores-qr img { display:block; margin:.6rem 0; background:#fff; padding:6px; border-radius:8px; }
+.chave-2fa, .codigos-recuperacao code { font-family:ui-monospace, Consolas, monospace; letter-spacing:.05em; }
+.codigos-recuperacao { padding:.8rem 1rem; margin-bottom:1rem; border:1px dashed var(--input-border); border-radius:8px; background:var(--surface-alt); }
+.codigos-recuperacao ol { columns:2; margin:.5rem 0 .8rem; }
+.login-codigo input { font-size:1.3rem; letter-spacing:.2em; text-align:center; }

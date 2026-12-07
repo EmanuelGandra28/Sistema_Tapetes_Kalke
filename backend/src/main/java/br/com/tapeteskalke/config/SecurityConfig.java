@@ -13,6 +13,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
+import org.springframework.security.web.util.matcher.AnyRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -26,6 +28,9 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter jwtFilter;
     @Value("${app.cors.allowed-origin}")
     private String allowedOrigin;
+    // Swagger/OpenAPI: desligado por padrão (API_DOCS_ENABLED=false); só abre as rotas quando ligado, para uso local.
+    @Value("${springdoc.api-docs.enabled:false}")
+    private boolean docsLigados;
 
     public SecurityConfig(JwtAuthenticationFilter jwtFilter) {
         this.jwtFilter = jwtFilter;
@@ -40,11 +45,20 @@ public class SecurityConfig {
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http.csrf(csrf -> csrf.disable()).cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .headers(h -> h.contentSecurityPolicy(c -> c.policyDirectives("default-src 'self'")))
-                .authorizeHttpRequests(a -> a.requestMatchers("/api/v1/auth/login", "/swagger-ui/**", "/v3/api-docs/**", "/actuator/health").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/imagens/*", "/api/v1/publico/catalogo", "/api/v1/publico/rastreio/*").permitAll()
+                // A API só devolve JSON e fotos: nada dela roda como página, nem dentro de outro site.
+                // HSTS vai sempre (o Render termina o HTTPS no proxy, então a requisição chega aqui como http).
+                .headers(h -> h.contentSecurityPolicy(c -> c.policyDirectives("default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"))
+                        .frameOptions(f -> f.deny())
+                        .contentTypeOptions(c -> {})
+                        .referrerPolicy(r -> r.policy(ReferrerPolicy.NO_REFERRER))
+                        .httpStrictTransportSecurity(s -> s.includeSubDomains(true).maxAgeInSeconds(31536000).requestMatcher(AnyRequestMatcher.INSTANCE)))
+                .authorizeHttpRequests(a -> {
+                    if (docsLigados) a.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll();
+                    a.requestMatchers("/api/v1/auth/login", "/api/v1/auth/login/2fa", "/actuator/health").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/imagens/*", "/api/v1/publico/catalogo", "/api/v1/publico/fotos/*", "/api/v1/publico/rastreio/*").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/webhooks/orquestra", "/api/v1/reativacao/processar").permitAll()
-                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll().anyRequest().authenticated())
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll().anyRequest().authenticated();
+                })
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class).build();
     }
 

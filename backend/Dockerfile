@@ -9,6 +9,8 @@ RUN mvn -B -q -DskipTests package
 
 # Etapa 2: imagem leve só com o Java para rodar o .jar.
 FROM eclipse-temurin:21-jre
+# Fonte para desenhar a marca d'água "Tapetes Kalke" nas fotos públicas do catálogo.
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core fontconfig && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /app/target/tapetes-kalke-api-1.0.0.jar app.jar
 # O plano grátis do Render tem 512 MB de memória; limita o Java para caber.

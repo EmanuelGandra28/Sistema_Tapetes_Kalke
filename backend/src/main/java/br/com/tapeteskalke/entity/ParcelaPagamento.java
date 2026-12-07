@@ -22,4 +22,6 @@ public class ParcelaPagamento extends BaseAuditEntity {
     @Column(name = "estornado_em") private OffsetDateTime estornadoEm;
     @Column(name = "estornado_por", length = 38) private String estornadoPor;
     @Column(name = "motivo_estorno", length = 500) private String motivoEstorno;
+    // Chave enviada pela tela (Idempotency-Key): o mesmo envio repetido não lança o recebimento de novo.
+    @Column(name = "idempotency_key", length = 80) private String idempotencyKey;
 }

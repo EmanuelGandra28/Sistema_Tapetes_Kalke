@@ -44,6 +44,6 @@ public class PortfolioService {
     private ItemPublico item(Produto p) {
         var comPreco = "VENDA".equals(p.getPortfolioModo()) && p.getPrecoVenda() != null && p.getPrecoVenda().signum() > 0;
         return new ItemPublico(p.getId(), p.getNome(), p.getPortfolioLinha(), p.getPortfolioDescricao(), p.getCor(), p.getTamanho(),
-                comPreco ? p.getPrecoVenda() : null, p.getPortfolioSelo(), p.getPortfolioOrdem(), p.getPortfolioModo(), imagens.listar(p.getId()));
+                comPreco ? p.getPrecoVenda() : null, p.getPortfolioSelo(), p.getPortfolioOrdem(), p.getPortfolioModo(), imagens.listarPublicas(p.getId()));
     }
 }

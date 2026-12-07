@@ -4,6 +4,7 @@ import { api } from '../services/api';
 import { Loading, Failure, Empty } from '../components/State';
 import { useAuth } from '../contexts/AuthContext';
 import { date, money } from '../utils/format';
+import { AvisoSegurancaDashboard } from '../components/AvisosSeguranca';
 
 const STATUS_ENTREGA = { AGENDADA: 'Agendada', EM_ROTA: 'Em rota' };
 const diaCurto = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
@@ -54,6 +55,7 @@ export default function Dashboard() {
     <section className="page-heading">
       <div><h1>Olá, {user?.nome?.split(' ')[0] ?? 'bem-vindo'}</h1><p>Resumo de hoje, {date(d.hoje)}.</p></div>
     </section>
+    <AvisoSegurancaDashboard />
 
     <section className="cards">
       {v && <>

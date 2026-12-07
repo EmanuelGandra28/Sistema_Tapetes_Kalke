@@ -92,6 +92,40 @@ public class ProdutoImagemService {
         if (eraPrincipal) repo.todas(produtoId).stream().findFirst().ifPresent(n -> { n.setPrincipal(true); audit.changed(n); repo.save(n); });
     }
 
+    /** Fotos do catálogo público: o id de cada uma é o token público. */
+    @Transactional(readOnly = true)
+    public List<ImagemResponse> listarPublicas(String produtoId) {
+        return repo.resumosPublicos(produtoId).stream().map(r -> new ImagemResponse(r.getId(), r.isPrincipal(), r.getOrdem())).toList();
+    }
+
+    /**
+     * Foto pública (site de portfólio) com marca d'água. Só sai para tapetes que estão no site. O resultado fica
+     * num cache pequeno em memória: o site baixa as mesmas fotos a cada atualização.
+     */
+    @Transactional(readOnly = true)
+    public byte[] fotoPublica(String token) {
+        // Confere sempre (consulta leve): foto removida ou tapete que saiu do site deixa de abrir na hora.
+        if (!repo.existePublica(token)) throw new ResourceNotFoundException("Imagem", token);
+        var emCache = cachePublico.get(token);
+        if (emCache != null) return emCache;
+        var i = repo.publica(token).orElseThrow(() -> new ResourceNotFoundException("Imagem", token));
+        try {
+            var pronta = MarcaDagua.aplicar(i.getDados());
+            cachePublico.put(token, pronta);
+            return pronta;
+        } catch (java.io.IOException e) {
+            throw new BusinessException("IMAGEM_ILEGIVEL", "Não foi possível preparar esta foto", HttpStatus.UNPROCESSABLE_ENTITY);
+        }
+    }
+
+    // Até 60 fotos prontas (~150 KB cada); a mais antiga sai primeiro. Foto removida some do site na próxima atualização.
+    private final Map<String, byte[]> cachePublico = java.util.Collections.synchronizedMap(new java.util.LinkedHashMap<>(64, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, byte[]> e) {
+            return size() > 60;
+        }
+    });
+
     @Transactional(readOnly = true)
     public ProdutoImagem conteudo(String imagemId) {
         return repo.findById(imagemId).orElseThrow(() -> new ResourceNotFoundException("Imagem", imagemId));

@@ -9,7 +9,8 @@ export const AJUDA = {
       { texto: 'Olhe primeiro os cartões do topo: vendas de hoje, vendas do mês (com a comparação com o mês passado), valor médio por venda e lucro bruto.' },
       { alvo: 'dashboard-estoque', texto: 'Em "Estoque que exige atenção", veja os tapetes baixos ou esgotados. Um aviso de "sem ficha técnica" significa que a produção automática não consegue abrir ordem para aquele tapete.' },
       { alvo: 'dashboard-entregas', texto: 'Em "Entregas de hoje", confira horário, cliente e bairro de cada entrega pendente.' },
-      { texto: 'Em "Clientes", veja quantos estão há mais de 2 meses sem comprar: são os candidatos a uma mensagem de volta.' }
+      { texto: 'Em "Clientes", veja quantos estão há mais de 2 meses sem comprar: são os candidatos a uma mensagem de volta.' },
+      { alvo: 'dashboard-seguranca', texto: 'Para o Dono e o Administrador: o quadro "Avisos de segurança" (e o sininho no alto da tela) mostra login bloqueado por senha errada, código do app errado várias vezes, entrada de um aparelho ou rede nunca vistos e mudanças de senha ou da verificação em duas etapas. Se foi alguém da loja, clique em "Fui eu / ok". Se não reconhece, troque a senha da pessoa e ligue a verificação em duas etapas.', acao: 'configuracoes_editar' }
     ],
     exemplos: ['Terça de manhã: o dashboard mostra 3 tapetes "Baixo". Você abre Ordens de produção e confere se já existe uma ordem automática para eles.'],
     duvidas: [
@@ -214,12 +215,16 @@ export const AJUDA = {
     resumo: 'Sua senha, o tema visual e, para quem tem permissão, usuários, permissões, dados da loja e mensagens automáticas.',
     passos: [
       { alvo: 'minha-senha', texto: 'Em "Minha senha" você troca a sua senha. Os outros aparelhos conectados saem da conta.' },
+      { alvo: 'dois-fatores', texto: 'Em "Verificação em duas etapas", ligue a proteção extra: além da senha, o login pede o código de 6 números do app autenticador do celular (Google Authenticator ou Microsoft Authenticator). Leia o QR code, digite o código e guarde os 10 códigos de recuperação. Recomendado para o Dono e o Administrador.' },
       { alvo: 'tema', texto: 'Escolha o tema que for mais confortável; ele fica salvo na sua conta.' },
       { alvo: 'config-abas', texto: 'Na aba "Mensagens", edite os textos enviados aos clientes. Use os botões de campos e confira a prévia antes de salvar. Para ver como fica no celular, use "Enviar teste para o meu número": o WhatsApp abre com a prévia pronta.', acao: 'mensagens_gerenciar' },
       { texto: 'Em "Alerta de produção por WhatsApp", informe o número da dona e ligue o aviso: quando o sistema abrir uma ordem automática, ela recebe a lista dos tapetes e as fotos.', acao: 'configuracoes_editar' },
       { texto: 'Em "Permissões", o Dono define o que cada cargo pode ver e fazer.', acao: 'configuracoes_editar' }
     ],
-    exemplos: [], duvidas: [{ p: 'Como rever os tutoriais?', r: 'Em Configurações → Geral, use o botão "Rever os tutoriais das telas".' }]
+    exemplos: [], duvidas: [{ p: 'Como rever os tutoriais?', r: 'Em Configurações → Geral, use o botão "Rever os tutoriais das telas".' },
+      { p: 'Perdi o celular com o app autenticador. E agora?', r: 'Na tela de entrada, digite um dos códigos de recuperação no lugar do código do app (cada um serve uma vez). Sem os códigos, peça ao Dono ou Administrador: em Configurações → Usuários, o botão "Desligar 2 etapas" libera a sua conta para entrar só com a senha; depois ligue de novo com o celular novo.' },
+      { p: 'Troquei de celular.', r: 'Antes de apagar o app do celular antigo, desligue a verificação em duas etapas (pede senha e código) e ligue de novo no celular novo. Se já trocou, use um código de recuperação para entrar.' },
+      { p: 'O código não é aceito.', r: 'O código muda a cada 30 segundos e cada um vale uma vez só. Confira se a hora do celular está automática. Depois de 5 códigos errados o login fica bloqueado por 15 minutos e o Dono recebe um aviso.' }]
   }
 };
 

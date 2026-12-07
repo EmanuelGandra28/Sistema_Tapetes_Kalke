@@ -81,7 +81,7 @@
     <li><a href="#despesas">Despesas</a></li>
     <li><a href="#relatorios">Relatórios</a></li>
     <li><a href="#funcionarios">Funcionários</a></li>
-    <li><a href="#configuracoes">Configurações</a></li>
+    <li><a href="#configuracoes">Configurações e segurança da conta (verificação em duas etapas, avisos)</a></li>
     <li><a href="#excel">Exportar para Excel</a></li>
     <li><a href="#duvidas">Dúvidas e glossário</a></li>
   </ol>
@@ -415,6 +415,17 @@
     <div><strong>Permissões (Dono)</strong>Marca o que cada cargo vê (telas) e pode fazer (ações), agrupado por área. Passe o mouse num item para ver o nome técnico.</div>
   </div>
   <div class="exemplo">Contratou um estoquista? Em <b>Usuários</b>, crie o acesso com o e-mail dele e cargo Estoquista. Em <b>Funcionários</b>, cadastre-o com o mesmo e-mail. Pronto: ele entra e vê Estoque, Compras e Produção.</div>
+
+  <h3 id="seguranca">Segurança da conta</h3>
+  <div class="grade">
+    <div><strong>Verificação em duas etapas</strong>Opcional para todos e <b>recomendada ao Dono e ao Administrador</b>. Em Configurações, clique em <span class="botao">Ligar verificação em duas etapas</span>, digite sua senha, leia o QR code com o app autenticador do celular (Google Authenticator ou Microsoft Authenticator; sem câmera, digite a chave mostrada) e confirme com o código de 6 números. Daí em diante, o login pede a senha e depois o código do app, que muda a cada 30 segundos.</div>
+    <div><strong>Códigos de recuperação</strong>Ao ligar, o sistema mostra 10 códigos (ex.: <code>AB2CD-EF3GH</code>). Guarde no papel ou num gerenciador de senhas: cada um serve <b>uma vez</b> no lugar do código do app, se você perder o celular. Eles não aparecem de novo; dá para gerar novos (os antigos deixam de valer) com senha + código.</div>
+    <div><strong>Desligar ou trocar de celular</strong>Para desligar é preciso a senha e um código (do app ou de recuperação). Trocou de celular? Desligue e ligue de novo no aparelho novo. Perdeu o celular e os códigos? O Dono ou Administrador clica em <span class="botao">Desligar 2 etapas</span> na lista de Usuários e a pessoa volta a entrar só com a senha.</div>
+    <div><strong>Avisos de segurança (Dono e Administrador)</strong>O sininho no alto da tela e um quadro no Dashboard mostram: login bloqueado por 5 senhas erradas, 5 códigos do app errados, entrada de um aparelho ou rede nunca vistos, senha trocada ou redefinida e verificação em duas etapas ligada ou desligada, com data, usuário, IP e navegador. Se foi alguém da loja, clique em <span class="botao">Fui eu / ok</span>. Se não reconhece, redefina a senha da pessoa e ligue a verificação em duas etapas.</div>
+    <div><strong>Tentativas erradas</strong>Depois de 5 senhas (ou 5 códigos) errados, o login daquele e-mail fica bloqueado por 15 minutos naquela rede. A mensagem é sempre "E-mail ou senha inválidos", sem dizer se o e-mail existe.</div>
+    <div><strong>Fotos do site</strong>As fotos dos tapetes que aparecem no site da loja saem com a marca "Tapetes Kalke" discreta no canto; a foto guardada no sistema continua original. O rodapé do site avisa que designs e fotos são protegidos.</div>
+  </div>
+  <div class="exemplo">Para o Dono (uma vez só, no painel do Render, em <b>Environment</b>): a variável <code>TOTP_ENCRYPTION_KEY</code> precisa existir para a verificação em duas etapas funcionar. Se o serviço foi criado pelo arquivo <code>render.yaml</code>, o Render gera o valor sozinho; senão, crie com 32 caracteres aleatórios (ex.: resultado de <code>openssl rand -base64 32</code>). <b>Não troque esse valor depois que alguém ligar a verificação</b>: os códigos dessas pessoas param de funcionar (aí o Dono desliga a verificação delas e elas ligam de novo). <code>API_DOCS_ENABLED</code> deve ficar <code>false</code>.</div>
   <a class="topo" href="#inicio">↑ voltar ao índice</a>
 </section>
 

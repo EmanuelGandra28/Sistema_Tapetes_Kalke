@@ -95,10 +95,10 @@ class ContasReceberServiceTest {
     @Test
     void recebimentoParcialEDepoisOTotalQuitaAParcela() {
         var p = parcela("100.00", "0.00", "ABERTA");
-        var resp = service.receber("p1", new ReceberRequest(r("40.00"), "PIX", null, null));
+        var resp = service.receber("p1", new ReceberRequest(r("40.00"), "PIX", null, null), UUID.randomUUID().toString());
         assertEquals(r("60.00"), resp.saldo());
         assertEquals("ABERTA", resp.status());
-        resp = service.receber("p1", new ReceberRequest(r("60.00"), "DINHEIRO", LocalDate.of(2026, 12, 4), "pagou na loja"));
+        resp = service.receber("p1", new ReceberRequest(r("60.00"), "DINHEIRO", LocalDate.of(2026, 12, 4), "pagou na loja"), UUID.randomUUID().toString());
         assertEquals("PAGA", resp.status());
         assertEquals(LocalDate.of(2026, 12, 4), p.getPagoEm());
         verify(pagamentos, times(2)).save(any(ParcelaPagamento.class));
@@ -107,11 +107,46 @@ class ContasReceberServiceTest {
     @Test
     void recebimentoAcimaDoSaldoNoFuturoOuEmParcelaPagaEhRecusado() {
         parcela("100.00", "70.00", "ABERTA");
-        assertEquals("VALOR_ACIMA_DO_SALDO", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("30.01"), "PIX", null, null))).code());
-        assertEquals("DATA_FUTURA", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("10"), "PIX", LocalDate.of(2026, 12, 6), null))).code());
-        assertEquals("FORMA_INVALIDA", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("10"), "CREDIARIO", null, null))).code());
+        assertEquals("VALOR_ACIMA_DO_SALDO", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("30.01"), "PIX", null, null), UUID.randomUUID().toString())).code());
+        assertEquals("DATA_FUTURA", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("10"), "PIX", LocalDate.of(2026, 12, 6), null), UUID.randomUUID().toString())).code());
+        assertEquals("FORMA_INVALIDA", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("10"), "CREDIARIO", null, null), UUID.randomUUID().toString())).code());
         parcela("100.00", "100.00", "PAGA");
-        assertEquals("PARCELA_NAO_ABERTA", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("1"), "PIX", null, null))).code());
+        assertEquals("PARCELA_NAO_ABERTA", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("1"), "PIX", null, null), UUID.randomUUID().toString())).code());
+    }
+
+    @Test
+    void mesmoRecebimentoEnviadoDuasVezesComAMesmaChaveSoLancaUmaVez() {
+        var p = parcela("100.00", "0.00", "ABERTA");
+        var lancados = new ArrayList<ParcelaPagamento>();
+        when(pagamentos.save(any(ParcelaPagamento.class))).thenAnswer(i -> { lancados.add(i.getArgument(0)); return i.getArgument(0); });
+        when(pagamentos.findByIdempotencyKey("k1")).thenAnswer(i -> lancados.stream().filter(x -> "k1".equals(x.getIdempotencyKey())).findFirst());
+        var primeira = service.receber("p1", new ReceberRequest(r("40.00"), "PIX", null, null), "k1");
+        var segunda = service.receber("p1", new ReceberRequest(r("40.00"), "PIX", null, null), "k1");
+        assertEquals(r("60.00"), primeira.saldo());
+        assertEquals(r("60.00"), segunda.saldo());
+        assertEquals(r("40.00"), p.getValorPago());
+        assertEquals(1, lancados.size());
+        verify(pagamentos, times(1)).save(any(ParcelaPagamento.class));
+    }
+
+    @Test
+    void quitacaoEmDobroComChavesDiferentesEhRecusadaPorqueAParcelaJaEstaPaga() {
+        var p = parcela("100.00", "0.00", "ABERTA");
+        service.receber("p1", new ReceberRequest(r("100.00"), "PIX", null, null), "k1");
+        assertEquals("PAGA", p.getStatus());
+        assertEquals("PARCELA_NAO_ABERTA", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("100.00"), "PIX", null, null), "k2")).code());
+        assertEquals(r("100.00"), p.getValorPago());
+    }
+
+    @Test
+    void recebimentoSemChaveOuComChaveDeOutraParcelaEhRecusado() {
+        parcela("100.00", "0.00", "ABERTA");
+        assertEquals("IDEMPOTENCY_KEY_OBRIGATORIA", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("10"), "PIX", null, null), null)).code());
+        var outra = new Parcela(); outra.setId("p2");
+        var x = new ParcelaPagamento(); x.setParcela(outra); x.setIdempotencyKey("k9");
+        when(pagamentos.findByIdempotencyKey("k9")).thenReturn(Optional.of(x));
+        assertEquals("IDEMPOTENCY_KEY_EM_USO", assertThrows(BusinessException.class, () -> service.receber("p1", new ReceberRequest(r("10"), "PIX", null, null), "k9")).code());
+        verify(pagamentos, never()).save(any(ParcelaPagamento.class));
     }
 
     @Test

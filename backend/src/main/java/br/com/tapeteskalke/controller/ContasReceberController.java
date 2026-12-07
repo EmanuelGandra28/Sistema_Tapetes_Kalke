@@ -53,8 +53,9 @@ public class ContasReceberController {
     }
 
     @PostMapping("/api/v1/contas-receber/{id}/receber")
-    public ApiResponse<ParcelaResponse> receber(@PathVariable String id, @Valid @RequestBody ReceberRequest r) {
-        return ApiResponse.ok(service.receber(id, r), "Recebimento registrado");
+    public ApiResponse<ParcelaResponse> receber(@PathVariable String id, @Valid @RequestBody ReceberRequest r,
+                                           @RequestHeader(value = "Idempotency-Key", required = false) String chave) {
+        return ApiResponse.ok(service.receber(id, r, chave), "Recebimento registrado");
     }
 
     @PostMapping("/api/v1/contas-receber/pagamentos/{id}/estornar")
