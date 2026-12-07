@@ -35,6 +35,7 @@ public class EventoSegurancaService {
     public static final String DOIS_FATORES_DESATIVADO = "2FA_DESATIVADA";
     public static final String CODIGOS_RECUPERACAO_GERADOS = "CODIGOS_RECUPERACAO_GERADOS";
     public static final String CODIGO_RECUPERACAO_USADO = "CODIGO_RECUPERACAO_USADO";
+    public static final String USO_EXCESSIVO = "USO_EXCESSIVO";
 
     /** Texto mostrado na tela para cada tipo. */
     public static final Map<String, String> DESCRICAO = Map.of(
@@ -46,7 +47,8 @@ public class EventoSegurancaService {
             DOIS_FATORES_ATIVADO, "Verificação em duas etapas ligada",
             DOIS_FATORES_DESATIVADO, "Verificação em duas etapas desligada",
             CODIGOS_RECUPERACAO_GERADOS, "Novos códigos de recuperação gerados",
-            CODIGO_RECUPERACAO_USADO, "Entrada com código de recuperação");
+            CODIGO_RECUPERACAO_USADO, "Entrada com código de recuperação",
+            USO_EXCESSIVO, "Muitas requisições ou exportações em pouco tempo");
 
     public record EventoResponse(String id, String tipo, String descricao, String usuarioId, String email, String ip, String navegador,
                                  String detalhe, OffsetDateTime criadoEm, OffsetDateTime vistoEm) {}
@@ -79,18 +81,16 @@ public class EventoSegurancaService {
     }
 
     private void gravar(String tipo, String usuarioId, String email, String detalhe) {
-        {
-            var e = new EventoSeguranca();
-            e.setTipo(tipo);
-            e.setIdUsuario(usuarioId);
-            e.setEmail(cortar(email, 180));
-            e.setIp(ClientIp.atual());
-            e.setNavegador(ClientIp.resumirNavegador(ClientIp.navegadorAtual()));
-            e.setDetalhe(cortar(detalhe, 300));
-            e.setCriadoEm(OffsetDateTime.now(clock));
-            eventos.save(e);
-            log.warn("Evento de segurança {} usuário={} ip={}", tipo, usuarioId == null ? email : usuarioId, e.getIp());
-        }
+        var e = new EventoSeguranca();
+        e.setTipo(tipo);
+        e.setIdUsuario(usuarioId);
+        e.setEmail(cortar(email, 180));
+        e.setIp(ClientIp.atual());
+        e.setNavegador(ClientIp.resumirNavegador(ClientIp.navegadorAtual()));
+        e.setDetalhe(cortar(detalhe, 300));
+        e.setCriadoEm(OffsetDateTime.now(clock));
+        eventos.save(e);
+        log.warn("Evento de segurança {} usuário={} ip={}", tipo, usuarioId == null ? email : usuarioId, e.getIp());
     }
 
     /**
@@ -106,36 +106,34 @@ public class EventoSegurancaService {
     }
 
     private void gravarAcesso(String usuarioId, String email) {
-        {
-            var ip = ClientIp.atual();
-            var ua = ClientIp.navegadorAtual();
-            var hash = ClientIp.hashNavegador(ua);
-            var agora = OffsetDateTime.now(clock);
-            var conhecido = acessos.findByIdUsuarioAndIpAndNavegadorHash(usuarioId, ip, hash);
-            if (conhecido.isPresent()) {
-                conhecido.get().setUltimoAcesso(agora);
-                return;
-            }
-            boolean temHistorico = acessos.existsByIdUsuario(usuarioId);
-            var a = new AcessoConhecido();
-            a.setIdUsuario(usuarioId);
-            a.setIp(ip);
-            a.setNavegadorHash(hash);
-            a.setNavegador(ClientIp.resumirNavegador(ua));
-            a.setPrimeiroAcesso(agora);
-            a.setUltimoAcesso(agora);
-            acessos.save(a);
-            if (temHistorico) {
-                var e = new EventoSeguranca();
-                e.setTipo(ACESSO_NOVO);
-                e.setIdUsuario(usuarioId);
-                e.setEmail(cortar(email, 180));
-                e.setIp(ip);
-                e.setNavegador(a.getNavegador());
-                e.setDetalhe("Primeira entrada deste usuário com este navegador nesta rede");
-                e.setCriadoEm(agora);
-                eventos.save(e);
-            }
+        var ip = ClientIp.atual();
+        var ua = ClientIp.navegadorAtual();
+        var hash = ClientIp.hashNavegador(ua);
+        var agora = OffsetDateTime.now(clock);
+        var conhecido = acessos.findByIdUsuarioAndIpAndNavegadorHash(usuarioId, ip, hash);
+        if (conhecido.isPresent()) {
+            conhecido.get().setUltimoAcesso(agora);
+            return;
+        }
+        boolean temHistorico = acessos.existsByIdUsuario(usuarioId);
+        var a = new AcessoConhecido();
+        a.setIdUsuario(usuarioId);
+        a.setIp(ip);
+        a.setNavegadorHash(hash);
+        a.setNavegador(ClientIp.resumirNavegador(ua));
+        a.setPrimeiroAcesso(agora);
+        a.setUltimoAcesso(agora);
+        acessos.save(a);
+        if (temHistorico) {
+            var e = new EventoSeguranca();
+            e.setTipo(ACESSO_NOVO);
+            e.setIdUsuario(usuarioId);
+            e.setEmail(cortar(email, 180));
+            e.setIp(ip);
+            e.setNavegador(a.getNavegador());
+            e.setDetalhe("Primeira entrada deste usuário com este navegador nesta rede");
+            e.setCriadoEm(agora);
+            eventos.save(e);
         }
     }
 

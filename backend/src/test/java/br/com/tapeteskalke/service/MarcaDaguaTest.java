@@ -50,6 +50,15 @@ class MarcaDaguaTest {
     }
 
     @Test
+    void jpgLevaAvisoDeDireitosEOCodigoDaFotoEscondidos() throws Exception {
+        var saida = MarcaDagua.aplicar(png(300, 200, Color.GRAY), "abc-123\"<x>");
+        var texto = new String(saida, java.nio.charset.StandardCharsets.ISO_8859_1);
+        assertTrue(texto.contains(MarcaDagua.AVISO), "aviso de direitos no marcador COM");
+        assertTrue(texto.contains("Foto abc-123x"), "código da foto, só com caracteres seguros");
+        assertNotNull(ImageIO.read(new ByteArrayInputStream(saida)), "continua sendo um JPG válido");
+    }
+
+    @Test
     void leWebp() {
         // O plugin TwelveMonkeys registra o leitor de WEBP (o formato que o sistema grava ao reduzir as fotos).
         assertTrue(ImageIO.getImageReadersByFormatName("webp").hasNext());

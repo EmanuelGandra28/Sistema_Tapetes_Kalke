@@ -8,7 +8,8 @@ export const NOVIDADES = [
       { titulo: 'Verificação em duas etapas', texto: 'Em Configurações, ligue a "Verificação em duas etapas": além da senha, o login pede o código de 6 números do app autenticador do celular (Google Authenticator ou Microsoft Authenticator). Guarde os códigos de recuperação para o caso de perder o celular. Recomendado para o Dono e o Administrador.', rota: '/configuracoes' },
       { titulo: 'Avisos de segurança', texto: 'O sininho no alto da tela e um quadro no Dashboard avisam de senha errada repetida, código errado, entrada de aparelho ou rede novos e mudanças de senha. Confira e clique em "Fui eu / ok".', acao: 'configuracoes_editar', rota: '/dashboard' },
       { titulo: 'Recebimento sem lançamento em dobro', texto: 'Clicar duas vezes em "Receber" ou reenviar depois de uma queda de internet não lança mais o mesmo valor duas vezes na parcela.', pagina: 'contas_receber', rota: '/contas-receber' },
-      { titulo: 'Fotos do site com marca d’água', texto: 'As fotos dos tapetes no site da loja passam a sair com a marca "Tapetes Kalke" discreta no canto, e o rodapé do site avisa que designs e fotos são protegidos. As fotos guardadas no sistema continuam originais.', acao: 'produtos_editar', rota: '/produtos' }
+      { titulo: 'Fotos do site com marca d’água', texto: 'As fotos dos tapetes no site da loja passam a sair com a marca "Tapetes Kalke" discreta no canto, e o rodapé do site avisa que designs e fotos são protegidos. As fotos guardadas no sistema continuam originais.', acao: 'produtos_editar', rota: '/produtos' },
+      { titulo: 'Aviso de uso exagerado', texto: 'Se alguém fizer exportações para o Excel ou consultas demais em 1 minuto (como um robô copiando os dados da loja), o sistema pede para aguardar e avisa o Dono e o Administrador no sininho.', acao: 'configuracoes_editar', rota: '/dashboard' }
     ]
   },
   {

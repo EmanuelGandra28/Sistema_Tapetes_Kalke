@@ -110,7 +110,7 @@ public class ProdutoImagemService {
         if (emCache != null) return emCache;
         var i = repo.publica(token).orElseThrow(() -> new ResourceNotFoundException("Imagem", token));
         try {
-            var pronta = MarcaDagua.aplicar(i.getDados());
+            var pronta = MarcaDagua.aplicar(i.getDados(), token);
             cachePublico.put(token, pronta);
             return pronta;
         } catch (java.io.IOException e) {
