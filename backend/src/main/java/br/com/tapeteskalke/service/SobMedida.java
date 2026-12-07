@@ -42,7 +42,10 @@ public final class SobMedida {
     /** Texto curto das medidas para histórico, comprovante e Excel: "1,50 × 2,00 m (3,00 m² a R$ 80,00/m²)". */
     public static String descrever(BigDecimal largura, BigDecimal comprimento, BigDecimal area, BigDecimal precoM2) {
         if (largura == null || comprimento == null) return null;
-        return br(largura) + " × " + br(comprimento) + " m (" + br(area.setScale(2, RoundingMode.HALF_UP)) + " m²"
+        // A área sai com todas as casas usadas na conta (até 4), para bater com o preço cobrado: 3,255 m², não 3,26.
+        var a = area.stripTrailingZeros();
+        var areaTexto = a.scale() <= 2 ? br(a) : a.setScale(Math.min(a.scale(), 4), RoundingMode.HALF_UP).toPlainString().replace('.', ',');
+        return br(largura) + " × " + br(comprimento) + " m (" + areaTexto + " m²"
                 + (precoM2 == null ? "" : " a R$ " + br(precoM2) + "/m²") + ")";
     }
 

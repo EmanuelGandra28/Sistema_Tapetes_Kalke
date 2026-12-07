@@ -50,4 +50,11 @@ class SobMedidaTest {
         assertEquals("1,50 × 2,00 m (3,00 m² a R$ 80,00/m²)", SobMedida.descrever(new BigDecimal("1.5"), new BigDecimal("2"), new BigDecimal("3.0000"), new BigDecimal("80")));
         assertNull(SobMedida.descrever(null, null, null, null));
     }
+
+    @Test
+    void areaNaoArredondaParaBaterComOPrecoCobrado() {
+        // 1,55 × 2,10 = 3,255 m² × 80 = 260,40. Mostrar "3,26 m²" daria a entender 260,80.
+        assertEquals("1,55 × 2,10 m (3,255 m² a R$ 80,00/m²)", SobMedida.descrever(new BigDecimal("1.55"), new BigDecimal("2.10"), new BigDecimal("3.2550"), new BigDecimal("80")));
+        assertEquals("1,33 × 1,77 m (2,3541 m²)", SobMedida.descrever(new BigDecimal("1.33"), new BigDecimal("1.77"), new BigDecimal("2.3541"), null));
+    }
 }

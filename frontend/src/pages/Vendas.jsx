@@ -71,10 +71,14 @@ export default function Vendas() {
       const m = calcularSobMedida(medidas.largura, medidas.comprimento, produto.precoM2);
       setItems((old) => [...old, { produtoId: produto.id, nome: produto.nome, quantidade: Number(quantity), preco: m.preco, larguraM: m.largura, comprimentoM: m.comprimento, area: m.area }]);
     } else {
+      if (!(Number(produto.precoVenda) > 0)) { setErroItem(vendePorM2 ? 'Este produto não tem preço por peça: marque "Sob medida" e informe as medidas.' : 'Produto sem preço de venda cadastrado.'); return; }
       setItems((old) => [...old, { produtoId: produto.id, nome: produto.nome, quantidade: Number(quantity), preco: Number(produto.precoVenda) }]);
     }
     setErroItem(null); setProduto(null); setQuantity(1); setSobMedida(false); setMedidas({ largura: '', comprimento: '' });
   };
+  // Produto vendido só por m² (sem preço de venda por peça) já abre com "Sob medida" marcado: senão o item entraria por R$ 0,00.
+  const escolherProduto = (p) => { setProduto(p); setSobMedida(Number(p?.precoM2) > 0 && !(Number(p?.precoVenda) > 0)); setErroItem(null); };
+  const rotuloPreco = (p) => [Number(p.precoVenda) > 0 || !(Number(p.precoM2) > 0) ? money(p.precoVenda) : null, Number(p.precoM2) > 0 ? `${money(p.precoM2)}/m²` : null].filter(Boolean).join(' ou ');
   const cancelar = (s) => { const motivo = ask(`Motivo do cancelamento da venda #${s.numeroVenda}:`); if (motivo) cancel.mutate({ id: s.id, motivo }); };
   const total = Math.max(0, subtotal - (Number(desconto) || 0));
   const noCrediario = payment === 'CREDIARIO';
@@ -86,13 +90,13 @@ export default function Vendas() {
     {canAction('vendas_criar') && <section className="panel sale"><h2>Nova venda</h2>
       <div className="form-row">
         <SearchSelect label="Cliente" endpoint="/clientes" value={cliente?.id} onChange={setCliente} describe={(c) => `${c.nome} · ${c.telefone}`} />
-        <SearchSelect label="Produto" endpoint="/produtos" value={produto?.id} onChange={setProduto} filter={(p) => p.ativo && p.podeSerVendido} describe={(p) => `${p.nome} · ${money(p.precoVenda)} · ${p.estoqueComercial} disponível`} />
+        <SearchSelect label="Produto" endpoint="/produtos" value={produto?.id} onChange={escolherProduto} filter={(p) => p.ativo && p.podeSerVendido} describe={(p) => `${p.nome} · ${rotuloPreco(p)} · ${p.estoqueComercial} disponível`} />
         <label>Quantidade<input type="number" min="0.001" step="0.001" value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
         {vendePorM2 && <label className="check"><input type="checkbox" checked={sobMedida} onChange={(e) => setSobMedida(e.target.checked)} /> Sob medida ({money(produto.precoM2)}/m²)</label>}
         {vendePorM2 && sobMedida && <>
           <label>Largura (m)<input type="number" min="0.01" max="20" step="0.01" placeholder="1,50" value={medidas.largura} onChange={(e) => setMedidas({ ...medidas, largura: e.target.value })} /></label>
           <label>Comprimento (m)<input type="number" min="0.01" max="20" step="0.01" placeholder="2,00" value={medidas.comprimento} onChange={(e) => setMedidas({ ...medidas, comprimento: e.target.value })} /></label>
-          <span className="hint">{previa ? `${previa.area.toLocaleString('pt-BR')} m² × ${money(produto.precoM2)} = ${money(previa.preco)} por peça` : 'Informe as medidas em metros'}</span>
+          <span className="hint">{previa ? `${previa.area.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} m² × ${money(produto.precoM2)} = ${money(previa.preco)} por peça` : 'Informe as medidas em metros'}</span>
         </>}
         <button type="button" className="secondary" onClick={add} disabled={!produto}>Adicionar item</button>
       </div>
