@@ -97,6 +97,15 @@ As migrations V24, V25 e V26 rodam sozinhas no Supabase no próximo deploy da AP
 
 A migration `V27__seguranca_2fa_eventos.sql` roda sozinha no Supabase no próximo deploy.
 
+## Atualização de 14/12/2026 (login e servidor dormindo)
+
+Só telas; a API e o banco não mudam.
+
+- **Login em monitor largo**: `main.login` (e `main.centered`) sai do limite `max-width:1500px` do `main`, então o fundo cobre a largura toda.
+- **Sessão vencida volta ao login sozinha**: `frontend/src/utils/sessao.js` lê o `exp` do JWT (sem conferir assinatura; quem decide continua sendo a API). O `AuthContext` agenda o fim da sessão para o vencimento, confere de novo em `focus`/`visibilitychange` e, ao restaurar a sessão com token vencido, vai direto ao login. O aviso "Sua sessão expirou" aparece uma vez na tela de login (`sessionStorage` `tk_aviso_login`).
+- **Servidor dormindo**: o interceptor do axios avisa quando uma chamada com sessão aberta falha por rede ou 502/503/504. O `Layout` mostra a faixa "Sem resposta do servidor" e o `AuthContext` chama `GET /auth/me` a cada 10 s (com `semAvisoServidorFora`): resposta boa recarrega todas as consultas (`invalidateQueries`); 401/403 leva ao login.
+- **Novidades**: versão `2026.12.14` em `frontend/src/content/novidades.js`. Regra: toda mudança visível na tela ganha uma versão no topo, para o pop-up abrir no 1º login depois da publicação.
+
 ## Documentos internos
 
 Prompts, planejamentos, briefings, a visão geral e o histórico de novidades ficam na pasta `privado/`, que está no `.gitignore` e não vai para o GitHub.

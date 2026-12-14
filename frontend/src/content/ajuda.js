@@ -15,7 +15,9 @@ export const AJUDA = {
     exemplos: ['Terça de manhã: o dashboard mostra 3 tapetes "Baixo". Você abre Ordens de produção e confere se já existe uma ordem automática para eles.'],
     duvidas: [
       { p: 'Por que não vejo alguns blocos?', r: 'Cada cargo vê só o que precisa. O Dono ajusta isso em Configurações → Permissões.' },
-      { p: 'Os números estão zerados.', r: 'Os valores contam vendas finalizadas. Venda cancelada não entra.' }
+      { p: 'Os números estão zerados.', r: 'Os valores contam vendas finalizadas. Venda cancelada não entra.' },
+      { p: 'Apareceu "Sem resposta do servidor" no topo.', r: 'O servidor dorme quando o sistema fica um tempo sem uso e leva até 1 minuto para acordar. Não precisa apertar F5: a tela tenta de novo a cada 10 segundos e se atualiza sozinha.' },
+      { p: 'A tela voltou para o login sozinha.', r: 'Por segurança, cada entrada vale 1 hora. Depois disso o sistema pede o login de novo, mesmo com a tela parada.' }
     ]
   },
   clientes: {

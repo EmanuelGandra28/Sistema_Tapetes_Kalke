@@ -105,9 +105,10 @@ form footer { grid-column:1/-1; display:flex; justify-content:flex-end; gap:.6re
 .checkout { display:flex; gap:1rem; align-items:center; justify-content:flex-end; flex-wrap:wrap; } .checkout select { width:190px; }
 .alerts,.permission-list { padding:0; list-style:none; } .alerts li { display:flex; justify-content:space-between; gap:1rem; padding:.75rem 0; border-bottom:1px solid var(--border-soft); } .alerts span { color:var(--text-muted); }
 .split { display:grid; grid-template-columns:1fr 1fr; gap:1rem; } .allowed { color:var(--success); } .denied { color:var(--danger); }
-.centered { min-height:100vh; display:grid; place-content:center; justify-items:center; text-align:center; }
+.centered { min-height:100vh; min-height:100dvh; max-width:none; display:grid; place-content:center; justify-items:center; text-align:center; }
 a.button { display:inline-block; border-radius:8px; padding:.65rem 1rem; color:var(--on-primary); background:var(--primary); font-weight:700; text-decoration:none; } a.button:hover { background:var(--primary-hover); }
-.login { min-height:100vh; display:grid; place-items:center; background:var(--login-bg); }
+/* Tela cheia em qualquer monitor: sem o limite de 1500px do conteúdo (main), o fundo cobre a largura toda. */
+.login { min-height:100vh; min-height:100dvh; width:100%; max-width:none; padding:1rem; display:grid; place-items:center; background:var(--login-bg); }
 .login form { width:min(420px,calc(100vw - 2rem)); display:grid; gap:1rem; padding:2rem; background:var(--surface); border-radius:14px; box-shadow:var(--shadow-lg); }
 .login .brand { text-align:center; }
 @media(max-width:900px){ aside { width:68px; padding:.9rem .5rem; } aside .brand { font-size:0; } aside .brand strong { font-size:1rem; } nav a { justify-content:center; } nav span,.account>span,.account small,.account button span { display:none; } .account button { padding:.5rem; } main { padding:1.25rem; } .cards { grid-template-columns:repeat(2,1fr); } }
@@ -391,3 +392,6 @@ td small.texto-perigo { display:block; }
 .codigos-recuperacao { padding:.8rem 1rem; margin-bottom:1rem; border:1px dashed var(--input-border); border-radius:8px; background:var(--surface-alt); }
 .codigos-recuperacao ol { columns:2; margin:.5rem 0 .8rem; }
 .login-codigo input { font-size:1.3rem; letter-spacing:.2em; text-align:center; }
+/* Aviso de servidor fora (Render dormindo) no topo das telas e de sessão vencida no login. */
+.aviso-servidor { margin:0; padding:.6rem 2rem; background:var(--warning-soft); color:var(--warning); border-bottom:1px solid var(--border); font-size:.92rem; }
+.aviso-login { margin:0; padding:.6rem .8rem; border-radius:8px; background:var(--warning-soft); color:var(--warning); font-size:.92rem; }

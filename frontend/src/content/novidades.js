@@ -3,6 +3,14 @@
 // Um item com `pagina` ou `acao` só aparece para quem tem essa permissão (ninguém vê novidade de uma tela que não pode abrir).
 export const NOVIDADES = [
   {
+    id: '2026.12.14', data: '2026-12-14', titulo: 'Login em qualquer tela e volta sozinha quando o servidor acorda',
+    itens: [
+      { titulo: 'Volta sozinha para o login', texto: 'Cada entrada vale 1 hora. Quando ela vence, a tela vai sozinha para o login com o aviso "Sua sessão expirou", mesmo parada e com o servidor dormindo. Não precisa mais apertar F5.' },
+      { titulo: 'Aviso de servidor acordando', texto: 'Se o sistema ficou um tempo sem uso, a faixa amarela "Sem resposta do servidor" aparece no topo enquanto ele acorda (até 1 minuto). A tela tenta de novo a cada 10 segundos e se atualiza sozinha quando ele volta.' },
+      { titulo: 'Login em monitor grande', texto: 'A tela de login agora ocupa a tela inteira em qualquer monitor, sem a faixa de outra cor do lado.' }
+    ]
+  },
+  {
     id: '2026.12.07', data: '2026-12-07', titulo: 'Mais segurança: verificação em duas etapas e avisos de acesso',
     itens: [
       { titulo: 'Verificação em duas etapas', texto: 'Em Configurações, ligue a "Verificação em duas etapas": além da senha, o login pede o código de 6 números do app autenticador do celular (Google Authenticator ou Microsoft Authenticator). Guarde os códigos de recuperação para o caso de perder o celular. Recomendado para o Dono e o Administrador.', rota: '/configuracoes' },
